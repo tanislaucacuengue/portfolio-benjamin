@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "path": "/", "title": "Portfólio — Benjamin Kakwenge" },
+    { "path": "/gestao.html", "title": "Protótipo da área de gestão" }
+  ]
+}

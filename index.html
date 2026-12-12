@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Portfólio de Benjamin Tanislau José Kakwenge — estudante de Informática, criador de projectos web e técnico de helpdesk.">
+  <meta property="og:title" content="Benjamin Kakwenge — Portfólio">
+  <meta property="og:description" content="Projectos, percurso e experiências de Benjamin Tanislau José Kakwenge.">
+  <meta property="og:type" content="website">
+  <title>Benjamin Kakwenge — Portfólio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script src="assets/js/dados.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="atalho-conteudo" href="#conteudo-principal">Saltar para o conteúdo</a>
+  <header class="cabecalho" id="inicio">
+    <div class="cabecalho-interior">
+      <a class="marca" href="#inicio" aria-label="Benjamin Kakwenge, início">
+        <span class="marca-simbolo">b<span>.</span></span>
+        <span class="marca-texto">BENJAMIN<br><small>PORTFÓLIO DIGITAL</small></span>
+      </a>
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#competencias">Competências</a>
+        <a href="#projectos">Projectos</a>
+      </nav>
+      <a class="botao botao-escuro cabecalho-contacto" href="#contacto">Vamos conversar <span aria-hidden="true">↗</span></a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="navegacao-movel">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav class="navegacao-movel" id="navegacao-movel" aria-label="Navegação móvel" hidden>
+      <a href="#sobre">Sobre</a><a href="#competencias">Competências</a><a href="#projectos">Projectos</a><a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="secao-inicial contentor" aria-labelledby="titulo-inicial">
+      <div class="inicial-conteudo" data-revelar>
+        <p class="sobretitulo"><span class="ponto-estado"></span> A aprender, a construir, a evoluir</p>
+        <h1 id="titulo-inicial">Olá, sou <span id="nome-destaque">Benjamin.</span><br>Transformo curiosidade em <span class="texto-contorno">código útil.</span></h1>
+        <p class="inicial-descricao" id="descricao-inicial">Estudante de Informática do Ensino Médio, com foco em programação e desenvolvimento web. Gosto de transformar ideias em experiências digitais claras, acessíveis e funcionais.</p>
+        <div class="inicial-accoes">
+          <a class="botao botao-verde" href="#projectos">Explorar projectos <span aria-hidden="true">↘</span></a>
+          <a class="ligacao-texto" href="#sobre">Conhecer o meu percurso <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="inicial-nota"><span class="nota-linha"></span><span>Informática · Front-end · Helpdesk</span></div>
+      </div>
+      <div class="inicial-visual" data-revelar data-atraso="150">
+        <div class="orbita orbita-um"></div><div class="orbita orbita-dois"></div>
+        <div class="cartao-terminal" aria-label="Ilustração de código num editor">
+          <div class="terminal-cabecalho">
+            <div class="terminal-pontos"><i></i><i></i><i></i></div>
+            <span>perfil.js</span><span class="terminal-indicador">● LIVE</span>
+          </div>
+          <div class="terminal-conteudo" aria-hidden="true">
+            <div class="linha-codigo"><span class="numero-linha">01</span><span class="codigo-palavra">const</span> <span class="codigo-nome">percurso</span> = {</div>
+            <div class="linha-codigo recuo"><span class="numero-linha">02</span><span class="codigo-chave">formação</span>: <span class="codigo-texto">"Informática"</span>,</div>
+            <div class="linha-codigo recuo"><span class="numero-linha">03</span><span class="codigo-chave">foco</span>: <span class="codigo-texto">"desenvolvimento web"</span>,</div>
+            <div class="linha-codigo recuo"><span class="numero-linha">04</span><span class="codigo-chave">mentalidade</span>: <span class="codigo-texto">"sempre a aprender"</span></div>
+            <div class="linha-codigo"><span class="numero-linha">05</span>};</div>
+            <div class="linha-codigo linha-terminal"><span class="numero-linha">06</span><span class="codigo-palavra">construir</span>(<span class="codigo-texto">"o próximo projecto"</span>); <span class="cursor-codigo"></span></div>
+          </div>
+          <div class="terminal-rodape"><span>HTML&nbsp; / &nbsp;CSS&nbsp; / &nbsp;JS</span><span>UTF-8</span></div>
+        </div>
+        <div class="selo-flutuante selo-competencia"><span class="selo-icone">{ }</span><span>Front-end<br><strong>em evolução</strong></span></div>
+        <div class="selo-flutuante selo-estudo"><span class="selo-icone selo-icone-claro">✳</span><span>Curiosidade<br><strong>sempre activa</strong></span></div>
+        <div class="inicial-assinatura">BENJAMIN&nbsp; T. J. KAKWENGE <span>·</span> 2026</div>
+      </div>
+      <a class="indicador-deslizar" href="#sobre" aria-label="Deslizar para conhecer o perfil"><span></span></a>
+    </section>
+
+    <section class="faixa-tecnologias" aria-label="Tecnologias em estudo">
+      <div class="contentor faixa-interior"><span class="faixa-legenda">A explorar com intenção</span><div class="lista-tecnologias"><span>HTML5</span><i></i><span>CSS3</span><i></i><span>JavaScript</span><i></i><span>Node.js</span><i></i><span>SQL</span></div></div>
+    </section>
+
+    <section class="secao-sobre contentor" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="etiqueta-seccao" data-revelar><span>01 / SOBRE MIM</span><span class="etiqueta-marca">PERFIL</span></div>
+      <div class="sobre-corpo">
+        <div class="sobre-titulo" data-revelar><p class="sobretitulo">Pessoa antes do código</p><h2 id="titulo-sobre">O meu percurso<br>está em <span>construção.</span></h2></div>
+        <div class="sobre-texto" data-revelar data-atraso="120">
+          <p>Sou <strong>Benjamin Tanislau José Kakwenge</strong>, estudante do curso de Informática do Ensino Médio. Neste momento, estou a aprofundar programação, com especial interesse pelo desenvolvimento web.</p>
+          <p>Identifico-me como programador front-end de nível intermédio e estou a dar os primeiros passos no back-end e na integração com bases de dados. Aprendo fazendo: estudo, experimento, corrijo e volto a tentar.</p>
+          <p>Também trabalho como <strong>técnico de helpdesk numa franquia de farmácias</strong>. Esse contacto diário com problemas reais ensinou-me a ouvir, diagnosticar e procurar soluções práticas — competências que levo comigo para cada projecto.</p>
+          <a class="ligacao-texto ligacao-sublinhada" href="#contacto">Mais sobre o meu trabalho <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="sobre-dados" data-revelar>
+        <div class="dado-perfil"><span class="dado-indice">A / FORMAÇÃO</span><strong>Informática<br>Ensino Médio</strong><span>Estudante</span></div>
+        <div class="dado-perfil"><span class="dado-indice">B / FOCO ACTUAL</span><strong>Programação<br>e web</strong><span>Front-end em aprofundamento</span></div>
+        <div class="dado-perfil"><span class="dado-indice">C / EXPERIÊNCIA</span><strong>Suporte<br>técnico</strong><span>Técnico de helpdesk</span></div>
+      </div>
+    </section>
+
+    <section class="secao-competencias" id="competencias" aria-labelledby="titulo-competencias">
+      <div class="contentor competencias-interior">
+        <div class="etiqueta-seccao etiqueta-clara" data-revelar><span>02 / COMPETÊNCIAS</span><span class="etiqueta-marca">EM PROGRESSO</span></div>
+        <div class="competencias-cabecalho" data-revelar><div><p class="sobretitulo sobretitulo-claro">Uma base que cresce</p><h2 id="titulo-competencias">Ferramentas que<br>estou a <span>dominar.</span></h2></div><p class="competencias-intro">Prefiro mostrar onde estou hoje com honestidade — e continuar a avançar a cada projecto.</p></div>
+        <div class="competencias-lista">
+          <article class="competencia-linha" data-revelar><span class="competencia-numero">01</span><div class="competencia-nome"><h3>Desenvolvimento front-end</h3><p>Interfaces web estruturadas, responsivas e cuidadas.</p></div><div class="competencia-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><span class="nivel-competencia">INTERMÉDIO</span></article>
+          <article class="competencia-linha" data-revelar><span class="competencia-numero">02</span><div class="competencia-nome"><h3>Back-end e lógica</h3><p>Em aprendizagem: arquitectura de servidor e lógica da aplicação.</p></div><div class="competencia-tags"><span>Node.js</span><span>Express</span></div><span class="nivel-competencia nivel-inicial">INICIANTE</span></article>
+          <article class="competencia-linha" data-revelar><span class="competencia-numero">03</span><div class="competencia-nome"><h3>Bases de dados</h3><p>A estudar modelação, consultas e integração com aplicações.</p></div><div class="competencia-tags"><span>SQL</span><span>SQLite</span></div><span class="nivel-competencia nivel-inicial">EM ESTUDO</span></article>
+          <article class="competencia-linha" data-revelar><span class="competencia-numero">04</span><div class="competencia-nome"><h3>Suporte técnico</h3><p>Diagnóstico de incidentes, acompanhamento e resolução de problemas.</p></div><div class="competencia-tags"><span>Helpdesk</span><span>Resolução de problemas</span></div><span class="nivel-competencia">EXPERIÊNCIA</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-projectos contentor" id="projectos" aria-labelledby="titulo-projectos">
+      <div class="etiqueta-seccao" data-revelar><span>03 / PROJECTOS</span><span class="etiqueta-marca">SELECÇÃO PÚBLICA</span></div>
+      <div class="projectos-cabecalho" data-revelar><div><p class="sobretitulo">Feito, publicado, aprendido</p><h2 id="titulo-projectos">Projectos com<br><span>código por trás.</span></h2></div><p class="projectos-intro">Uma selecção de exercícios, estudos e experiências disponíveis no GitHub. Os cartões mostram uma pré-visualização quando o site de demonstração permite.</p></div>
+      <div class="projectos-filtros" role="group" aria-label="Filtrar projectos" data-revelar>
+        <button class="filtro-projecto activo" type="button" data-filtro="todos" aria-pressed="true">Todos <span id="contador-todos">00</span></button>
+        <button class="filtro-projecto" type="button" data-filtro="front-end" aria-pressed="false">Front-end</button>
+        <button class="filtro-projecto" type="button" data-filtro="exercicios" aria-pressed="false">Exercícios</button>
+        <button class="filtro-projecto" type="button" data-filtro="estudos" aria-pressed="false">Estudos</button>
+      </div>
+      <div class="grelha-projectos" id="grelha-projectos" aria-live="polite"></div>
+      <div class="projectos-rodape" data-revelar><span>Mais código, experiências e actualizações no meu GitHub.</span><a class="botao botao-outline" href="https://github.com/tanislaucacuengue" target="_blank" rel="noopener noreferrer">Ver o GitHub completo <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="secao-percurso" aria-labelledby="titulo-percurso">
+      <div class="contentor percurso-interior">
+        <div class="etiqueta-seccao" data-revelar><span>04 / PERCURSO</span><span class="etiqueta-marca">APRENDER FAZENDO</span></div>
+        <div class="percurso-corpo"><div class="percurso-titulo" data-revelar><p class="sobretitulo">Onde o suporte encontra o desenvolvimento</p><h2 id="titulo-percurso">Problemas reais.<br><span>Respostas melhores.</span></h2></div>
+          <div class="percurso-lista" data-revelar data-atraso="100">
+            <article class="percurso-item"><span class="percurso-ponto"></span><div class="percurso-meta"><span>ACTUALMENTE</span><span>HELPDESK</span></div><h3>Técnico de Helpdesk</h3><p>Franquia de farmácias</p><p class="percurso-descricao">Apoio a utilizadores, diagnóstico de incidentes tecnológicos e acompanhamento de soluções no dia-a-dia.</p></article>
+            <article class="percurso-item"><span class="percurso-ponto"></span><div class="percurso-meta"><span>EM CURSO</span><span>FORMAÇÃO</span></div><h3>Informática — Ensino Médio</h3><p>Estudante</p><p class="percurso-descricao">Formação técnica em paralelo com prática autónoma de HTML, CSS, JavaScript e fundamentos de desenvolvimento web.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-contacto contentor" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contacto-cartao" data-revelar>
+        <div class="contacto-selo"><span>BK</span><i></i></div>
+        <p class="sobretitulo">05 / CONTACTO</p>
+        <h2 id="titulo-contacto">Uma boa conversa<br>também começa com <span>um olá.</span></h2>
+        <p class="contacto-intro">Se tens uma ideia, uma oportunidade ou simplesmente queres falar sobre tecnologia, podes encontrar-me aqui.</p>
+        <div class="contacto-redes" id="lista-redes"></div>
+        <a class="botao botao-verde" href="https://github.com/tanislaucacuengue" target="_blank" rel="noopener noreferrer">Encontrar-me no GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape"><div class="contentor rodape-interior"><a class="marca marca-rodape" href="#inicio"><span class="marca-simbolo">b<span>.</span></span><span class="marca-texto">BENJAMIN<br><small>PORTFÓLIO DIGITAL</small></span></a><p>Feito com atenção ao detalhe e vontade de aprender.</p><a href="#inicio">Voltar ao início ↑</a><a href="gestao.html">Área de gestão · demo</a><span class="rodape-ano">© <span id="ano-actual">2026</span> Benjamin Kakwenge</span></div></footer>
+  <script>document.getElementById('ano-actual').textContent = new Date().getFullYear();</script>
+</body>
+</html>

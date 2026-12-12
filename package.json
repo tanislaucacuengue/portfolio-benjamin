@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-benjamin-kakwenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Etapa 1: portfólio profissional em HTML, CSS e JavaScript.",
+  "scripts": {
+    "start": "node servidor-estatico.js",
+    "dev": "node servidor-estatico.js"
+  }
+}
