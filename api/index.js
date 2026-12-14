@@ -29,6 +29,11 @@ servidor.use(function (pedido, resposta, seguinte) {
   resposta.setHeader("Cache-Control", "no-store");
   seguinte();
 });
+servidor.use(function (pedido, resposta, seguinte) {
+  const caminhoOriginal = pedido.query && pedido.query.__rota;
+  if (typeof caminhoOriginal === "string" && /^\/api\/[a-z0-9/_-]+$/i.test(caminhoOriginal)) pedido.url = caminhoOriginal;
+  seguinte();
+});
 
 let clienteBase;
 let preparacaoBase;

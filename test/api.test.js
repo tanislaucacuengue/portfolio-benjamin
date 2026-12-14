@@ -5,7 +5,6 @@ const afirmar = require("node:assert/strict");
 const caminho = require("node:path");
 const sistemaFicheiros = require("node:fs");
 const sistemaTemporario = require("node:os");
-const crypto = require("node:crypto");
 
 const pastaTeste = sistemaFicheiros.mkdtempSync(caminho.join(sistemaTemporario.tmpdir(), "portfolio-api-"));
 process.env.TURSO_DATABASE_URL = "file:" + caminho.join(pastaTeste, "teste.db");
@@ -41,6 +40,10 @@ teste("API HTTP: inicialização protegida, login, publicações, backup e sess�
   const estadoInicial = await estado.json();
   afirmar.equal(estadoInicial.configurado, false);
   afirmar.equal(estadoInicial.permitirConfiguracao, true);
+
+  const encaminhamentoVercel = await pedidoAPI("/api/index.js?__rota=%2Fapi%2Fhealth");
+  afirmar.equal(encaminhamentoVercel.status, 200);
+  afirmar.equal((await encaminhamentoVercel.json()).estado, "ok");
 
   const origemInvalida = await fetch(origem + "/api/auth/configurar", { method: "POST", headers: { "Origin": "https://outro-dominio.example", "Content-Type": "application/json" }, body: JSON.stringify({}) });
   afirmar.equal(origemInvalida.status, 403);
