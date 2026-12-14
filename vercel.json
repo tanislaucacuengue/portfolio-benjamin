@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run build",
+  "rewrites": [
+    { "source": "/gestao", "destination": "/gestao.html" },
+    { "source": "/gestao/", "destination": "/gestao.html" }
+  ]
+}

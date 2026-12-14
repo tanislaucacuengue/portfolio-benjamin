@@ -2,59 +2,90 @@
 
 ## Identidade e direcção visual
 
-Foram consideradas três direcções visuais, com pesos de exploração baixos para favorecer uma escolha deliberada em vez de um estilo genérico:
+- **Direcção:** editorial tecnológico em marfim e verde-lima, com movimento discreto e acessibilidade.
+- **Princípios:** clareza antes de decoração; honestidade sobre o nível de experiência; leitura confortável; animação respeitadora de movimento reduzido.
+- **Paleta:** papel marfim, carvão e verde-lima `#BDF36A`.
+- **Layout:** composição editorial assimétrica, títulos grandes, alinhamentos laterais e secções em faixas.
+- **Motivos:** monograma `b.`, números monoespaçados e painel de código estilizado.
+- **Tipografia:** Manrope para texto e títulos; DM Mono para rótulos técnicos.
+- **Voz:** directa, confiante e próxima; descreve o percurso sem exagerar competências.
+- **Identidade pública:** Benjamim Tanislau José Cacuengue.
 
-- **Editorial tecnológico em marfim e verde-lima** — 0,08.
-- **Terminal nocturno com azul eléctrico** — 0,07.
-- **Minimalismo de portfólio em tons quentes e terracota** — 0,06.
+## Stack
 
-**Escolha:** editorial tecnológico em marfim e verde-lima. A direcção é intencionalmente profissional, próxima e autoral: o visitante deve perceber rapidamente quem é Benjamin, o que está a aprender e que projectos pode explorar.
+- Frontend nativo: HTML, CSS e JavaScript, sem framework de UI.
+- Backend: Node.js 20+ e Express 5; a entrada raíz `index.js` exporta a aplicação e serve as rotas `/api/*` na função Express do Vercel. O servidor local usa a mesma aplicação.
+- Dados: libSQL remoto, compatível com a família SQLite, via `@libsql/client`; usa `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN`. Em desenvolvimento sem configuração externa, o cliente usa `portfolio.local.db`, ignorada pelo Git.
+- Ficheiros: Vercel Blob público para uploads iniciados por administrador; também é possível associar URLs HTTPS públicos externos, como links de imagem do Drive se servirem o próprio ficheiro.
+- Deploy: Vercel com `vercel.json`; GitHub guarda o código, não os segredos ou o conteúdo publicado.
+- Estáticos: HTML/CSS/JS fonte na raiz e em `assets/`; `preparar-publico.js` sincroniza os recursos para `public/`, servida pelo CDN Vercel. `/gestao` reescreve para o HTML estático.
 
-- **Movimento de design:** editorial digital contemporâneo, com referência a publicações de tecnologia independentes.
-- **Princípios:** clareza antes de decoração; honestidade sobre o nível de experiência; hierarquia tipográfica expressiva; animação discreta e acessível.
-- **Paleta:** fundo marfim para leitura confortável; carvão para contraste; verde-lima como assinatura e acento de energia; cinza mineral para informação secundária.
-- **Paradigma de layout:** composição editorial assimétrica, títulos grandes, alinhamentos laterais e secções em faixas; não centralizar todo o conteúdo num único conjunto de cartões.
-- **Elementos distintivos:** marca `b.`; pequenos números de secção em monoespaçada; painel de código estilizado no destaque inicial.
-- **Interacção:** navegação curta, ligações explícitas, filtros simples de projectos e cartões com demonstração ao vivo quando disponível.
-- **Animação:** revelação progressiva com IntersectionObserver, pequenos deslocamentos e cursor de código; reduzir movimento quando `prefers-reduced-motion` o solicitar.
-- **Tipografia:** Manrope para texto e títulos; DM Mono para rótulos técnicos, números e fragmentos de código; alternativas do sistema quando as fontes remotas falharem.
-- **Essência:** portfólio de um estudante e técnico de suporte que aprende construindo e liga problemas reais a soluções web. Personalidade: curioso, prático, transparente.
-- **Voz:** directa, confiante sem exagerar o nível de experiência. Exemplos: “Transformo curiosidade em código útil.” e “Uma base que cresce.”
-- **Marca:** wordmark `b.` construído como monograma compacto, acompanhado do nome e da indicação “Portfólio digital”.
-- **Cor de assinatura:** verde-lima `#BDF36A`.
+## Autenticação e segurança
 
-## Etapa 1 — front-end
+- Conta inicial de administrador é criada uma única vez e só com `ADMIN_SETUP_TOKEN`; não existe registo público aberto. Depois da primeira conta, a API recusa novo registo.
+- A senha é derivada com `crypto.scrypt`, com salt aleatório; nunca é guardada em texto simples.
+- Sessão assinada por HMAC-SHA256, guardada em cookie `HttpOnly`, `SameSite=Strict`, `Secure` em produção e com validade de sete dias.
+- As alterações verificam sessão e origem; queries SQL são parametrizadas; login tem limite de tentativas persistido.
+- Upload admite JPEG, PNG e WebP, até 8 MiB, valida MIME e assinatura básica. Só administrador autenticado pode enviar ficheiros; imagem destinada à montra usa URL pública.
+- Conteúdo e URLs externos são públicos; os links externos devem ser HTTPS. Não se faz fetch no servidor, reduzindo superfície de SSRF.
+- Credenciais existem apenas em variáveis de ambiente protegidas, nunca no frontend ou no Git.
 
-- HTML sem framework, CSS responsivo e JavaScript nativo.
-- Servidor Node.js mínimo apenas para servir ficheiros estáticos na pré-visualização; não há API de aplicação, autenticação ou operações de escrita no servidor.
-- `index.html` contém o portfólio público; `gestao.html` contém o protótipo visual do painel.
-- `assets/js/dados.js` guarda o conteúdo inicial, `app.js` apresenta e filtra a montra, e `gestao.js` implementa a simulação local.
-- O painel permite testar a inserção de URLs HTTPS. Quando a origem permite, o site aparece num iframe isolado. Caso a origem proíba iframes, o visitante ainda poderá abrir a página original através da ligação.
-- Dados de teste do painel usam `localStorage`; não são autenticados, sincronizados entre dispositivos, publicados nem armazenados no servidor.
-- Os repositórios públicos e GitHub Pages foram consultados via GitHub CLI autenticado. Repositórios privados não são apresentados.
+## Persistência, imagens e recuperação
 
-## Etapa 2 — alvo funcional, por implementar
+- Tabelas `administradores`, `publicacoes`, `configuracoes` e `tentativas_login` são criadas de forma idempotente na primeira utilização.
+- Perfil e publicações ficam na base remota, para sobreviver a deploy, cold starts e reinício de função.
+- Os bytes das imagens vivem no Blob (ou fora do sistema, se o utilizador escolher um URL público); a base guarda URLs/metadados.
+- Backup JSON autenticado exporta perfil e metadados das publicações, nunca credenciais nem bytes de imagens. Originais devem também ser conservados no Drive. O restauro é manual; importação e eliminação de blobs não fazem parte desta entrega.
+- Quotas gratuitas são condicionais e podem mudar. Ao atingir limites de armazenamento/transferência, o provider pode recusar operação; monitorizar uso.
 
-- Back-end em Node.js + Express, com API para perfil, redes, projectos e publicação/gestão de conteúdos.
-- SQLite como armazenamento relacional, com migrações, validação no servidor e cópias de segurança. A autenticação deve usar palavras-passe com hash forte, sessões seguras e protecção contra tentativas repetidas; nenhum segredo deve ficar no HTML ou no Git.
-- Integração do painel com o banco de dados, upload de imagem, CRUD de projectos e extracção de metadados/miniaturas com validação rigorosa de URL.
-- Para a publicação, a plataforma final precisa suportar um processo Node.js e armazenamento persistente. Um contêiner Vercel comum não é destino seguro para um ficheiro SQLite local persistente; antes da etapa final será necessário optar por um host Node com volume persistente ou por SQLite/libSQL gerido e compatível. GitHub Pages, isoladamente, só serve ficheiros estáticos.
-- Ligar o projecto final ao repositório GitHub do Benjamin e publicar apenas depois de validar a estratégia de persistência e o painel protegido.
+## Rotas principais
 
-## Estrutura
+- `GET /api/health` — disponibilidade da API/base.
+- `GET /api/auth/estado` — estado de primeiro acesso e sessão, sem conteúdo secreto.
+- `POST /api/auth/configurar`, `/entrar`, `/sair` — primeiro registo fechado, login e logout.
+- `GET /api/publico` — perfil e publicações públicas.
+- `GET /api/admin/eu`, `PUT /api/admin/perfil` — identidade e perfil autenticados.
+- `POST /api/admin/imagem` — upload autorizado ao Vercel Blob.
+- `POST /api/admin/publicacoes`, `DELETE /api/admin/publicacoes/:id` — CRUD inicial de publicações.
+- `GET /api/admin/backup` — download de backup JSON autenticado.
+- `/gestao` — interface visual de acesso e gestão.
+
+## Evolução visual e conteúdo
+
+A página pública preserva a selecção de projectos GitHub já confirmados e acrescenta a secção Actualizações, abastecida por `/api/publico`. A interface de gestão separa login e primeiro registo, apresenta erros legíveis, permite editar perfil, pré-visualizar imagem, publicar/despublicar conteúdo e descarregar uma cópia de dados.
+
+## Deploy e limitações conhecidas
+
+- Um SQLite local no filesystem de função Vercel não é durável; por isso, o target de produção é libSQL remoto e armazenamento de objectos remoto.
+- É necessário ligar o repositório ao projecto Vercel, criar/provisionar base e Blob, definir variáveis e concluir a activação da primeira conta antes de a gestão funcionar em produção.
+- Não foi possível confirmar no painel Vercel, nesta sessão, se o deploy automático de GitHub está ligado. Um push a `main` só actualiza o domínio se esse vínculo/branch estiver correctamente configurado.
+- Links Drive precisam de partilha pública e de um URL que devolva a imagem directamente; a integração OAuth/Drive não é usada.
+- O backup JSON não contém o ficheiro da imagem; guardar os originais em separado.
+
+## Organização
 
 ```text
 .
-├── assets/
-│   ├── css/estilos.css
-│   └── js/
-│       ├── app.js
-│       ├── dados.js
-│       └── gestao.js
-├── favicon.svg
+├── api/index.js
+├── index.js
+├── preparar-publico.js
+├── public/                    # saída estática servida pelo CDN
+├── assets/css/estilos.css
+├── assets/js/app.js
+├── assets/js/dados.js
+├── assets/js/gestao.js
+├── portfolio.local.db         # base local dev; excluída do Git
 ├── gestao.html
 ├── index.html
-├── manus-routes.json
-├── package.json
-└── servidor-estatico.js
+├── servidor-estatico.js
+├── vercel.json
+├── .env.example
+├── README.md
+├── architecture.md
+└── requirements.md
 ```
+
+## Referências técnicas
+
+- Vercel, [Express on Vercel](https://vercel.com/docs/frameworks/backend/express): entrada Express e ficheiros estáticos na pasta `public/`.
+- Vercel, [Rewrites](https://vercel.com/docs/routing/rewrites): reescrita interna da URL amigável `/gestao`.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Área privada de gestão do portfólio de Benjamim Cacuengue.">
+  <title>Gestão do portfólio — Benjamim Cacuengue</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script src="assets/js/gestao.js" defer></script>
+</head>
+<body class="pagina-gestao">
+  <a class="atalho-conteudo" href="#conteudo-gestao">Saltar para a gestão</a>
+  <header class="cabecalho cabecalho-gestao">
+    <div class="cabecalho-interior">
+      <a class="marca" href="/" aria-label="Voltar ao portfólio"><span class="marca-simbolo">b<span>.</span></span><span class="marca-texto">BENJAMIM<br><small>ÁREA DE GESTÃO</small></span></a>
+      <div class="gestao-topo-accoes"><span class="rotulo-prototipo" id="estado-conexao"><i></i> A verificar a ligação</span><a class="botao botao-outline" href="/">Ver portfólio <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main class="gestao-layout gestao-layout-unica" id="conteudo-gestao">
+    <div class="gestao-conteudo">
+      <section class="gestao-cabecalho" id="visao-geral"><div><p class="sobretitulo">ESPAÇO PRIVADO / BENJAMIM</p><h1>O teu espaço<br>de <span>gestão.</span></h1><p class="gestao-descricao">Publica imagens e histórias do teu percurso sem editar código.</p></div><div class="gestao-data"><span class="ponto-estado"></span> CONTEÚDO ONLINE</div></section>
+      <div class="aviso-etapa aviso-seguranca" id="mensagem-global" role="status"><span class="aviso-icone">i</span><div><strong>A preparar a ligação segura</strong><p>Estamos a verificar a base de dados e a sessão. As tuas alterações só ficam públicas depois de guardadas.</p></div></div>
+
+      <section class="gestao-painel painel-autenticacao" id="painel-autenticacao" aria-labelledby="titulo-autenticacao">
+        <div class="painel-cabecalho"><div><p class="sobretitulo">ACESSO PROTEGIDO</p><h2 id="titulo-autenticacao">Entra na tua gestão</h2></div><span class="painel-etiqueta" id="etiqueta-autenticacao">SESSÃO PRIVADA</span></div>
+        <div class="auth-abas" id="abas-autenticacao" hidden><button class="auth-aba activo" id="aba-entrar" type="button" aria-pressed="true">Entrar</button><button class="auth-aba" id="aba-configurar" type="button" aria-pressed="false">Criar a primeira conta</button></div>
+        <form id="formulario-entrar" class="formulario-gestao formulario-autenticacao" hidden>
+          <div class="campo campo-largo"><label for="email-entrar">E-mail</label><input id="email-entrar" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+          <div class="campo campo-largo"><label for="senha-entrar">Palavra-passe</label><input id="senha-entrar" name="senha" type="password" autocomplete="current-password" required maxlength="200"></div>
+          <div class="formulario-accoes campo-largo"><button class="botao botao-escuro" type="submit">Entrar na gestão <span aria-hidden="true">↗</span></button><span class="mensagem-formulario" id="mensagem-entrar" role="status"></span></div>
+        </form>
+        <form id="formulario-configurar" class="formulario-gestao formulario-autenticacao" hidden>
+          <p class="painel-texto campo-largo">Esta primeira criação fica fechada por um código único de configuração. Depois de criares a tua conta, o registo público é desactivado.</p>
+          <div class="campo campo-largo"><label for="token-configuracao">Código de configuração inicial</label><input id="token-configuracao" name="tokenConfiguracao" type="password" autocomplete="off" required minlength="24"><small>É um segredo de activação definido uma única vez no serviço de alojamento — nunca o publiques nem o envies a ninguém.</small></div>
+          <div class="campo"><label for="nome-administrador">O teu nome</label><input id="nome-administrador" name="nome" type="text" autocomplete="name" required maxlength="80"></div>
+          <div class="campo"><label for="email-configurar">E-mail da conta</label><input id="email-configurar" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <div class="campo campo-largo"><label for="senha-configurar">Criar palavra-passe (12 caracteres ou mais)</label><input id="senha-configurar" name="senha" type="password" autocomplete="new-password" required minlength="12" maxlength="200"></div>
+          <div class="formulario-accoes campo-largo"><button class="botao botao-escuro" type="submit">Criar a minha conta <span aria-hidden="true">↗</span></button><span class="mensagem-formulario" id="mensagem-configurar" role="status"></span></div>
+        </form>
+        <div class="auth-indisponivel" id="aviso-auth-indisponivel" hidden><strong>A ligação ainda não está pronta.</strong><p id="detalhe-auth-indisponivel">A gestão será activada depois de ligar os serviços remotos. As publicações não são guardadas apenas neste navegador.</p></div>
+        <div class="auth-identidade" id="identidade-administrador" hidden><span class="auth-avatar">BC</span><span><strong id="nome-administrador-activo">Benjamim</strong><small id="email-administrador-activo"></small></span><button class="botao botao-outline botao-pequeno" id="botao-sair" type="button">Terminar sessão</button></div>
+      </section>
+
+      <div id="espaco-trabalho" hidden>
+        <section class="gestao-resumo" aria-label="Resumo da gestão"><article class="resumo-cartao"><span>PUBLICAÇÕES</span><strong id="numero-publicacoes">00</strong><small>visíveis no portfólio público</small></article><article class="resumo-cartao"><span>PERFIL</span><strong class="resumo-estado" id="estado-perfil">ACTUALIZADO</strong><small>guardado na base remota</small></article><article class="resumo-cartao resumo-cartao-destaque"><span>ARMAZENAMENTO</span><strong>ONLINE</strong><small>imagens e descrições sincronizadas</small></article></section>
+
+        <section class="gestao-painel" id="editar-perfil" aria-labelledby="titulo-editar-perfil"><div class="painel-cabecalho"><div><p class="sobretitulo">01 / INFORMAÇÃO PÚBLICA</p><h2 id="titulo-editar-perfil">Editar perfil</h2></div><span class="painel-etiqueta">VISÍVEL NO PORTFÓLIO</span></div>
+          <form id="formulario-perfil" class="formulario-gestao"><div class="campo"><label for="nome-perfil">Nome apresentado</label><input id="nome-perfil" name="nome" type="text" value="Benjamim Tanislau José Cacuengue" required maxlength="90"></div><div class="campo"><label for="titulo-perfil">Título</label><input id="titulo-perfil" name="titulo" type="text" value="Estudante de Informática · Programador em formação" required maxlength="100"></div><div class="campo campo-largo"><label for="descricao-perfil">Descrição</label><textarea id="descricao-perfil" name="descricao" rows="4" required maxlength="1000">Tenho 18 anos e frequento a 13.ª classe de Informática no Instituto Politécnico Privado Smart Bits (IPPS). Sou jovem criativo, procuro crescer e gosto de participar em actividades.</textarea><small>Máximo de 1000 caracteres.</small></div><div class="campo campo-largo"><label for="url-foto-perfil">URL HTTPS da imagem de perfil (opcional)</label><input id="url-foto-perfil" name="imagem" type="url" placeholder="https://…"></div><div class="formulario-accoes campo-largo"><button class="botao botao-escuro" type="submit">Guardar perfil <span aria-hidden="true">↗</span></button><span class="mensagem-formulario" id="mensagem-perfil" role="status"></span></div></form>
+        </section>
+
+        <section class="gestao-painel" id="adicionar-publicacao" aria-labelledby="titulo-publicacao"><div class="painel-cabecalho"><div><p class="sobretitulo">02 / MOMENTOS E PROJECTOS</p><h2 id="titulo-publicacao">Nova publicação</h2></div><span class="painel-etiqueta">IMAGEM + DESCRIÇÃO</span></div><p class="painel-texto">Carrega uma imagem para o armazenamento do portfólio ou cola um URL público HTTPS (por exemplo, uma imagem partilhada no Drive). Escreve a descrição e publica — o conteúdo aparece na secção “Actualizações”.</p>
+          <form id="formulario-publicacao" class="formulario-gestao"><div class="campo campo-largo"><label for="ficheiro-publicacao">Carregar uma imagem (JPEG, PNG ou WebP, até 8 MB)</label><input id="ficheiro-publicacao" name="ficheiro" type="file" accept="image/jpeg,image/png,image/webp"><small id="estado-carregamento">O carregamento directo activa-se quando o armazenamento de imagens estiver ligado.</small></div><div class="campo campo-largo"><label for="url-imagem-publicacao">Ou colar o URL da imagem</label><input id="url-imagem-publicacao" name="imagem" type="url" placeholder="https://…" maxlength="2048"></div><div class="campo campo-largo"><label for="titulo-publicacao">Título</label><input id="titulo-publicacao" name="titulo" type="text" required maxlength="100" placeholder="Ex.: Um novo passo no meu percurso"></div><div class="campo campo-largo"><label for="descricao-publicacao">Descrição</label><textarea id="descricao-publicacao" name="descricao" rows="5" required maxlength="1000" placeholder="Conta o que estás a fazer, o que aprendeste ou o que te inspira…"></textarea></div><div class="campo campo-largo"><label for="texto-alternativo">Descrição acessível da imagem (opcional)</label><input id="texto-alternativo" name="textoAlternativo" type="text" maxlength="160" placeholder="Descreve brevemente o que aparece na imagem"></div><div class="previsualizacao-imagem" id="previsualizacao-publicacao" hidden><img id="imagem-previsualizacao" alt="Pré-visualização da imagem seleccionada"></div><div class="formulario-accoes campo-largo"><button class="botao botao-verde" type="submit">Publicar no portfólio <span aria-hidden="true">＋</span></button><span class="mensagem-formulario" id="mensagem-publicacao" role="status"></span></div></form>
+        </section>
+
+        <section class="gestao-painel" aria-labelledby="titulo-lista-publicacoes"><div class="painel-cabecalho"><div><p class="sobretitulo">03 / CONTEÚDO ONLINE</p><h2 id="titulo-lista-publicacoes">As tuas publicações</h2></div><span class="painel-etiqueta">BASE REMOTA</span></div><div class="lista-publicacoes-gestao" id="lista-publicacoes-gestao"><p class="painel-texto">A carregar conteúdo…</p></div><div class="formulario-accoes accoes-backup"><button class="botao botao-outline botao-pequeno" id="botao-backup" type="button">Descarregar cópia de segurança JSON</button><span class="mensagem-formulario" id="mensagem-backup" role="status">Guarda também os ficheiros originais das imagens no teu Drive.</span></div></section>
+      </div>
+      <div class="gestao-regresso"><a class="ligacao-texto" href="/">← Regressar ao portfólio público</a></div>
+    </div>
+  </main>
+  <footer class="rodape"><div class="contentor rodape-interior"><a class="marca marca-rodape" href="/"><span class="marca-simbolo">b<span>.</span></span><span class="marca-texto">BENJAMIM<br><small>PORTFÓLIO DIGITAL</small></span></a><p>A gestão é privada; as publicações são públicas.</p><a href="/">Ver portfólio ↑</a><span class="rodape-ano">© <span id="ano-actual">2026</span> Benjamim Cacuengue</span></div></footer>
+  <script>document.getElementById('ano-actual').textContent = new Date().getFullYear();</script>
+</body>
+</html>

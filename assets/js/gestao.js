@@ -1,186 +1,289 @@
 (function () {
   "use strict";
 
-  const chaveRascunho = "portefolioBenjaminEtapaUm";
-  const dadosBase = window.dadosPortfolio;
-  const formularioProjecto = document.getElementById("formulario-projecto");
-  const entradaUrl = document.getElementById("url-projecto");
-  const quadro = document.getElementById("quadro-previsualizacao");
-  const moldura = document.getElementById("iframe-projecto");
-  const mensagemProjecto = document.getElementById("mensagem-projecto");
+  const elemento = function (id) { return document.getElementById(id); };
+  const painelAutenticacao = elemento("painel-autenticacao");
+  const formularioEntrar = elemento("formulario-entrar");
+  const formularioConfigurar = elemento("formulario-configurar");
+  const espacoTrabalho = elemento("espaco-trabalho");
+  const mensagemGlobal = elemento("mensagem-global");
+  let estadoAutenticacao = null;
 
-  function lerRascunho() {
-    try {
-      return JSON.parse(localStorage.getItem(chaveRascunho) || "{}");
-    } catch (erro) {
-      return {};
+  async function pedirAPI(caminho, opcoes) {
+    const resposta = await fetch(caminho, Object.assign({ credentials: "same-origin", headers: { "Accept": "application/json" } }, opcoes || {}));
+    let dados = {};
+    try { dados = await resposta.json(); } catch (erro) { dados = {}; }
+    if (!resposta.ok) throw new Error(dados.erro || "O pedido não pôde ser concluído.");
+    return dados;
+  }
+
+  function mensagem(id, texto, erro) {
+    const campo = elemento(id);
+    if (!campo) return;
+    campo.textContent = texto;
+    campo.classList.toggle("mensagem-erro", Boolean(erro));
+  }
+
+  function mostrarAviso(titulo, texto, erro) {
+    mensagemGlobal.querySelector("strong").textContent = titulo;
+    mensagemGlobal.querySelector("p").textContent = texto;
+    mensagemGlobal.classList.toggle("aviso-etapa-erro", Boolean(erro));
+    mensagemGlobal.hidden = false;
+  }
+
+  function alternarAutenticacao(modo) {
+    const configuracao = modo === "configurar";
+    formularioEntrar.hidden = configuracao;
+    formularioConfigurar.hidden = !configuracao;
+    elemento("aba-entrar").classList.toggle("activo", !configuracao);
+    elemento("aba-configurar").classList.toggle("activo", configuracao);
+    elemento("aba-entrar").setAttribute("aria-pressed", String(!configuracao));
+    elemento("aba-configurar").setAttribute("aria-pressed", String(configuracao));
+    elemento("titulo-autenticacao").textContent = configuracao ? "Cria a tua conta de administrador" : "Entra na tua gestão";
+  }
+
+  function mostrarFormularioAcesso(permitirConfiguracao) {
+    elemento("aviso-auth-indisponivel").hidden = true;
+    elemento("identidade-administrador").hidden = true;
+    espacoTrabalho.hidden = true;
+    painelAutenticacao.hidden = false;
+    elemento("abas-autenticacao").hidden = !permitirConfiguracao;
+    elemento("etiqueta-autenticacao").textContent = permitirConfiguracao ? "PRIMEIRO ACESSO" : "SESSÃO PRIVADA";
+    if (permitirConfiguracao) {
+      alternarAutenticacao("configurar");
+      formularioEntrar.hidden = true;
+      formularioConfigurar.hidden = false;
+    } else {
+      formularioConfigurar.hidden = true;
+      formularioEntrar.hidden = false;
     }
   }
 
-  function guardarRascunho(rascunho) {
-    try {
-      localStorage.setItem(chaveRascunho, JSON.stringify(rascunho));
-      return true;
-    } catch (erro) {
-      return false;
-    }
+  function mostrarConta(administrador) {
+    painelAutenticacao.hidden = false;
+    elemento("aviso-auth-indisponivel").hidden = true;
+    elemento("abas-autenticacao").hidden = true;
+    formularioEntrar.hidden = true;
+    formularioConfigurar.hidden = true;
+    elemento("titulo-autenticacao").textContent = "A tua sessão está activa";
+    elemento("etiqueta-autenticacao").textContent = "AUTENTICADO";
+    elemento("identidade-administrador").hidden = false;
+    elemento("nome-administrador-activo").textContent = administrador.nome;
+    elemento("email-administrador-activo").textContent = administrador.email;
+    espacoTrabalho.hidden = false;
+    mostrarAviso("Sessão privada activa", "As alterações guardadas são publicadas no portfólio e ficam sincronizadas na base de dados remota.", false);
+    carregarConteudoGestao();
   }
 
-  function enderecoHTTPS(valor) {
+  function urlHTTPS(valor) {
     try {
       const endereco = new URL(valor);
-      return endereco.protocol === "https:" ? endereco.href : "";
+      return endereco.protocol === "https:" && !endereco.username && !endereco.password ? endereco.href : "";
     } catch (erro) {
       return "";
     }
   }
 
-  function mensagem(elemento, texto, erro) {
-    elemento.textContent = texto;
-    elemento.classList.toggle("mensagem-erro", Boolean(erro));
-  }
-
-  function mostrarPrevisualizacao() {
-    const endereco = enderecoHTTPS(entradaUrl.value.trim());
-    const vazio = document.getElementById("previsualizacao-vazia");
-    if (!endereco) {
-      moldura.hidden = true;
-      moldura.removeAttribute("src");
-      vazio.hidden = false;
-      mensagem(mensagemProjecto, "Indica um URL público que comece por https://.", true);
+  function desenharPublicacoes(publicacoes) {
+    const lista = elemento("lista-publicacoes-gestao");
+    elemento("numero-publicacoes").textContent = String(publicacoes.length).padStart(2, "0");
+    lista.replaceChildren();
+    if (!publicacoes.length) {
+      const vazio = document.createElement("p");
+      vazio.className = "painel-texto";
+      vazio.textContent = "Ainda não tens publicações. Quando publicares uma imagem, ela aparecerá aqui e na página inicial.";
+      lista.append(vazio);
       return;
     }
-    moldura.src = endereco;
-    moldura.hidden = false;
-    vazio.hidden = true;
-    quadro.classList.add("quadro-previsualizacao-activo");
-    mensagem(mensagemProjecto, "A tentar carregar o site. Alguns projectos bloqueiam a incorporação; o cartão continuará a abrir o endereço original.", false);
-  }
-
-  function textoSeguro(valor) {
-    return String(valor || "").replace(/[&<>"']/g, function (caractere) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[caractere];
+    publicacoes.forEach(function (publicacao) {
+      const linha = document.createElement("article");
+      linha.className = "linha-publicacao-gestao";
+      const imagem = document.createElement("img");
+      imagem.className = "miniatura-publicacao";
+      imagem.src = urlHTTPS(publicacao.imagem) || "";
+      imagem.alt = publicacao.textoAlternativo || "";
+      imagem.loading = "lazy";
+      const texto = document.createElement("div");
+      texto.className = "linha-projecto-descricao";
+      const titulo = document.createElement("strong");
+      titulo.textContent = publicacao.titulo;
+      const descricao = document.createElement("span");
+      descricao.textContent = publicacao.descricao;
+      texto.append(titulo, descricao);
+      const acao = document.createElement("button");
+      acao.type = "button";
+      acao.className = "botao botao-outline botao-pequeno";
+      acao.textContent = "Remover";
+      acao.addEventListener("click", function () { removerPublicacao(publicacao.id, publicacao.titulo); });
+      linha.append(imagem, texto, acao);
+      lista.append(linha);
     });
   }
 
-  function removerProjecto(id) {
-    const rascunho = lerRascunho();
-    rascunho.projectos = (rascunho.projectos || []).filter(function (projecto) { return projecto.id !== id; });
-    if (!guardarRascunho(rascunho)) {
-      window.alert("Não foi possível guardar. O armazenamento local deste navegador pode estar cheio.");
-      return;
+  async function carregarConteudoGestao() {
+    try {
+      const dados = await pedirAPI("/api/publico");
+      const perfil = dados.perfil || {};
+      elemento("nome-perfil").value = perfil.nome || "";
+      elemento("titulo-perfil").value = perfil.titulo || "";
+      elemento("descricao-perfil").value = perfil.descricao || "";
+      elemento("url-foto-perfil").value = perfil.imagem || "";
+      desenharPublicacoes(dados.publicacoes || []);
+    } catch (erro) {
+      mostrarAviso("Não foi possível carregar o conteúdo", erro.message, true);
     }
-    desenharListaProjectos();
   }
 
-  function desenharListaProjectos() {
-    const rascunho = lerRascunho();
-    const removidos = Array.isArray(rascunho.projectosRemovidos) ? rascunho.projectosRemovidos : [];
-    const projectos = dadosBase.projectos.filter(function (projecto) { return !removidos.includes(projecto.id); }).concat(rascunho.projectos || []);
-    const lista = document.getElementById("lista-projectos-gestao");
-    document.getElementById("numero-projectos").textContent = String(projectos.length).padStart(2, "0");
-    lista.innerHTML = projectos.map(function (projecto) {
-      const origem = projecto.urlDemo || projecto.urlRepositorio || "";
-      const criadoLocalmente = (rascunho.projectos || []).some(function (item) { return item.id === projecto.id; });
-      return '<article class="linha-projecto-gestao"><div class="projecto-miniatura"><span>' + textoSeguro((projecto.etiquetas || ["WEB"])[0]) + '</span></div><div class="linha-projecto-descricao"><strong>' + textoSeguro(projecto.titulo) + '</strong><span>' + textoSeguro(projecto.categoria || "projecto") + (origem ? " · " + textoSeguro(new URL(origem).hostname) : "") + '</span></div><div class="linha-projecto-accoes">' + (origem ? '<a href="' + textoSeguro(origem) + '" target="_blank" rel="noopener noreferrer">Abrir ↗</a>' : "") + (criadoLocalmente ? '<button type="button" data-remover-projecto="' + textoSeguro(projecto.id) + '">Remover</button>' : '<span class="projecto-oficial">GitHub</span>') + '</div></article>';
-    }).join("");
-    lista.querySelectorAll("[data-remover-projecto]").forEach(function (botao) {
-      botao.addEventListener("click", function () { removerProjecto(botao.dataset.removerProjecto); });
-    });
+  async function iniciar() {
+    try {
+      const estado = await pedirAPI("/api/auth/estado");
+      estadoAutenticacao = estado;
+      elemento("estado-conexao").innerHTML = "<i></i> BASE DE DADOS LIGADA";
+      if (estado.sessao) {
+        const conta = await pedirAPI("/api/admin/eu");
+        mostrarConta(conta.administrador);
+      } else if (!estado.configurado && estado.permitirConfiguracao) {
+        mostrarFormularioAcesso(true);
+        mostrarAviso("Primeiro acesso seguro", "Cria a tua conta de administrador com o código inicial. O registo fica fechado depois desta primeira conta.", false);
+      } else if (estado.configurado) {
+        mostrarFormularioAcesso(false);
+        mostrarAviso("Área protegida", "Inicia sessão com o e-mail e palavra-passe da tua conta de administrador.", false);
+      } else {
+        painelAutenticacao.hidden = false;
+        formularioEntrar.hidden = true;
+        formularioConfigurar.hidden = true;
+        elemento("abas-autenticacao").hidden = true;
+        elemento("aviso-auth-indisponivel").hidden = false;
+        mostrarAviso("Falta concluir a configuração inicial", "A aplicação ainda precisa da base remota, da chave de sessão e do código inicial de administrador. Não é possível criar uma conta até esses serviços estarem ligados.", true);
+      }
+    } catch (erro) {
+      elemento("estado-conexao").innerHTML = "<i></i> SERVIÇOS POR LIGAR";
+      painelAutenticacao.hidden = false;
+      formularioEntrar.hidden = true;
+      formularioConfigurar.hidden = true;
+      elemento("abas-autenticacao").hidden = true;
+      elemento("aviso-auth-indisponivel").hidden = false;
+      mostrarAviso("A gestão ainda não está ligada", erro.message + " O portfólio público continua disponível; a área de gestão ficará activa depois de configurar os serviços remotos.", true);
+    }
   }
 
-  document.getElementById("botao-previsualizar").addEventListener("click", mostrarPrevisualizacao);
-  entradaUrl.addEventListener("keydown", function (evento) {
-    if (evento.key === "Enter") {
-      evento.preventDefault();
-      mostrarPrevisualizacao();
-    }
-  });
-  formularioProjecto.addEventListener("submit", function (evento) {
+  elemento("aba-entrar").addEventListener("click", function () { alternarAutenticacao("entrar"); });
+  elemento("aba-configurar").addEventListener("click", function () { alternarAutenticacao("configurar"); });
+
+  formularioEntrar.addEventListener("submit", async function (evento) {
     evento.preventDefault();
-    const dadosFormulario = new FormData(formularioProjecto);
-    const endereco = enderecoHTTPS(String(dadosFormulario.get("url") || "").trim());
-    const titulo = String(dadosFormulario.get("titulo") || "").trim();
-    const repositorio = enderecoHTTPS(String(dadosFormulario.get("repositorio") || "").trim());
-    if (!titulo || (!endereco && !repositorio)) {
-      mensagem(mensagemProjecto, "Preenche o nome e pelo menos um URL HTTPS (site ou repositório).", true);
-      return;
-    }
-    const rascunho = lerRascunho();
-    if (!Array.isArray(rascunho.projectos)) rascunho.projectos = [];
-    rascunho.projectos.unshift({
-      id: "rascunho-" + Date.now(),
-      titulo: titulo,
-      categoria: String(dadosFormulario.get("categoria") || "outros"),
-      etiquetas: [String(dadosFormulario.get("categoria") || "web"), "Novo"],
-      descricao: String(dadosFormulario.get("descricao") || "Projecto adicionado no protótipo local.").trim(),
-      urlDemo: endereco,
-      urlRepositorio: repositorio,
-      destaque: false,
-      estiloCapa: "capa-personalizada"
-    });
-    if (!guardarRascunho(rascunho)) {
-      mensagem(mensagemProjecto, "O navegador não conseguiu guardar o rascunho. Tenta reduzir o tamanho de outros dados locais.", true);
-      return;
-    }
-    formularioProjecto.reset();
-    moldura.hidden = true;
-    moldura.removeAttribute("src");
-    document.getElementById("previsualizacao-vazia").hidden = false;
-    quadro.classList.remove("quadro-previsualizacao-activo");
-    mensagem(mensagemProjecto, "Projecto guardado neste navegador. Abre o portfólio para veres o cartão. Não foi publicado.", false);
-    desenharListaProjectos();
+    const botao = formularioEntrar.querySelector("button[type=submit]");
+    botao.disabled = true;
+    mensagem("mensagem-entrar", "A validar a tua sessão…", false);
+    try {
+      const conta = await pedirAPI("/api/auth/entrar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: elemento("email-entrar").value, senha: elemento("senha-entrar").value }) });
+      mostrarConta(conta.administrador);
+    } catch (erro) { mensagem("mensagem-entrar", erro.message, true); }
+    finally { botao.disabled = false; }
   });
 
-  document.getElementById("formulario-perfil").addEventListener("submit", function (evento) {
+  formularioConfigurar.addEventListener("submit", async function (evento) {
     evento.preventDefault();
-    const rascunho = lerRascunho();
-    rascunho.perfil = {
-      nome: document.getElementById("nome-perfil").value.trim(),
-      titulo: document.getElementById("titulo-perfil").value.trim(),
-      descricao: document.getElementById("descricao-perfil").value.trim()
-    };
-    if (!guardarRascunho(rascunho)) {
-      mensagem(document.getElementById("mensagem-perfil"), "Não foi possível guardar neste navegador.", true);
-      return;
-    }
-    mensagem(document.getElementById("mensagem-perfil"), "Rascunho guardado localmente. Não foi publicado.", false);
+    const botao = formularioConfigurar.querySelector("button[type=submit]");
+    botao.disabled = true;
+    mensagem("mensagem-configurar", "A criar a conta protegida…", false);
+    try {
+      const conta = await pedirAPI("/api/auth/configurar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tokenConfiguracao: elemento("token-configuracao").value, nome: elemento("nome-administrador").value, email: elemento("email-configurar").value, senha: elemento("senha-configurar").value }) });
+      mostrarConta(conta.administrador);
+      formularioConfigurar.reset();
+    } catch (erro) { mensagem("mensagem-configurar", erro.message, true); }
+    finally { botao.disabled = false; }
   });
 
-  document.getElementById("formulario-redes").addEventListener("submit", function (evento) {
-    evento.preventDefault();
-    const redes = {
-      github: enderecoHTTPS(document.getElementById("url-github").value.trim()),
-      instagram: enderecoHTTPS(document.getElementById("url-instagram").value.trim()),
-      youtube: enderecoHTTPS(document.getElementById("url-youtube").value.trim()),
-      facebook: enderecoHTTPS(document.getElementById("url-facebook").value.trim())
-    };
-    if (Object.keys(redes).some(function (nome) {
-      const entrada = document.getElementById("url-" + nome);
-      return entrada.value.trim() && !redes[nome];
-    })) {
-      mensagem(document.getElementById("mensagem-redes"), "Os endereços preenchidos têm de começar por https://.", true);
-      return;
-    }
-    const rascunho = lerRascunho();
-    rascunho.redes = redes;
-    if (!guardarRascunho(rascunho)) {
-      mensagem(document.getElementById("mensagem-redes"), "Não foi possível guardar neste navegador.", true);
-      return;
-    }
-    mensagem(document.getElementById("mensagem-redes"), "Links guardados neste navegador. As ligações globais serão activadas na Etapa 2.", false);
+  elemento("botao-sair").addEventListener("click", async function () {
+    try { await pedirAPI("/api/auth/sair", { method: "POST" }); }
+    finally { window.location.reload(); }
   });
 
-  document.getElementById("imagem-perfil").addEventListener("change", function (evento) {
+  elemento("formulario-perfil").addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+    mensagem("mensagem-perfil", "A guardar…", false);
+    const perfil = { nome: elemento("nome-perfil").value, titulo: elemento("titulo-perfil").value, descricao: elemento("descricao-perfil").value, imagem: elemento("url-foto-perfil").value };
+    try {
+      await pedirAPI("/api/admin/perfil", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(perfil) });
+      mensagem("mensagem-perfil", "Perfil guardado e actualizado no portfólio.", false);
+    } catch (erro) { mensagem("mensagem-perfil", erro.message, true); }
+  });
+
+  elemento("ficheiro-publicacao").addEventListener("change", function (evento) {
     const ficheiro = evento.target.files && evento.target.files[0];
-    if (!ficheiro || !ficheiro.type.startsWith("image/")) return;
-    const leitor = new FileReader();
-    leitor.addEventListener("load", function () {
-      const previsualizacao = document.getElementById("foto-previsualizacao");
-      previsualizacao.innerHTML = '<img src="' + leitor.result + '" alt="Pré-visualização da imagem de perfil">';
-    });
-    leitor.readAsDataURL(ficheiro);
+    if (!ficheiro) return;
+    const moldura = elemento("previsualizacao-publicacao");
+    elemento("imagem-previsualizacao").src = URL.createObjectURL(ficheiro);
+    moldura.hidden = false;
+    elemento("estado-carregamento").textContent = ficheiro.name + " · " + Math.ceil(ficheiro.size / 1024) + " KB";
   });
 
-  desenharListaProjectos();
+  elemento("url-imagem-publicacao").addEventListener("input", function () {
+    const endereco = urlHTTPS(elemento("url-imagem-publicacao").value.trim());
+    if (!endereco) { elemento("previsualizacao-publicacao").hidden = true; return; }
+    elemento("imagem-previsualizacao").src = endereco;
+    elemento("previsualizacao-publicacao").hidden = false;
+  });
+
+  elemento("formulario-publicacao").addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+    const botao = evento.currentTarget.querySelector("button[type=submit]");
+    const ficheiro = elemento("ficheiro-publicacao").files[0];
+    let imagem = elemento("url-imagem-publicacao").value.trim();
+    botao.disabled = true;
+    mensagem("mensagem-publicacao", "A preparar a publicação…", false);
+    try {
+      if (ficheiro) {
+        mensagem("mensagem-publicacao", "A carregar a imagem…", false);
+        const formulario = new FormData();
+        formulario.append("ficheiro", ficheiro);
+        const resultadoImagem = await pedirAPI("/api/admin/imagem", { method: "POST", body: formulario });
+        imagem = resultadoImagem.imagem;
+      }
+      if (!urlHTTPS(imagem)) throw new Error("Carrega uma imagem ou indica um URL HTTPS público válido.");
+      const resultado = await pedirAPI("/api/admin/publicacoes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ titulo: elemento("titulo-publicacao").value, descricao: elemento("descricao-publicacao").value, imagem: imagem, textoAlternativo: elemento("texto-alternativo").value }) });
+      mensagem("mensagem-publicacao", "Publicação online — já está disponível no portfólio.", false);
+      evento.currentTarget.reset();
+      elemento("previsualizacao-publicacao").hidden = true;
+      elemento("estado-carregamento").textContent = "O carregamento directo activa-se quando o armazenamento de imagens estiver ligado.";
+      await carregarConteudoGestao();
+    } catch (erro) { mensagem("mensagem-publicacao", erro.message, true); }
+    finally { botao.disabled = false; }
+  });
+
+  async function removerPublicacao(id, titulo) {
+    if (!window.confirm("Queres remover a publicação “" + titulo + "” do portfólio?")) return;
+    try {
+      await pedirAPI("/api/admin/publicacoes/" + encodeURIComponent(id), { method: "DELETE" });
+      await carregarConteudoGestao();
+    } catch (erro) { mostrarAviso("Não foi possível remover a publicação", erro.message, true); }
+  }
+
+  elemento("botao-backup").addEventListener("click", async function () {
+    const botao = elemento("botao-backup");
+    botao.disabled = true;
+    mensagem("mensagem-backup", "A preparar o ficheiro de backup…", false);
+    try {
+      const resposta = await fetch("/api/admin/backup", { credentials: "same-origin", cache: "no-store" });
+      if (!resposta.ok) {
+        let dados = {};
+        try { dados = await resposta.json(); } catch (erro) { dados = {}; }
+        throw new Error(dados.erro || "Não foi possível descarregar o backup.");
+      }
+      const ficheiro = await resposta.blob();
+      const endereco = URL.createObjectURL(ficheiro);
+      const ligacao = document.createElement("a");
+      ligacao.href = endereco;
+      ligacao.download = "backup-portfolio-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.append(ligacao);
+      ligacao.click();
+      ligacao.remove();
+      URL.revokeObjectURL(endereco);
+      mensagem("mensagem-backup", "Backup descarregado. Guarda o JSON e os originais das imagens no teu Drive.", false);
+    } catch (erro) { mensagem("mensagem-backup", erro.message, true); }
+    finally { botao.disabled = false; }
+  });
+
+  iniciar();
 })();

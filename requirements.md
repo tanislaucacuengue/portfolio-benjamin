@@ -1,30 +1,38 @@
-# Requisitos do portfólio de Benjamin
+# Requisitos do portfólio de Benjamim Cacuengue
 
-## Escopo actual — Etapa 1
+## Requisitos públicos
 
-1. Criar um portfólio profissional, responsivo e em português, com HTML, CSS e JavaScript nativos.
-2. Apresentar Benjamin Tanislau José Kakwenge, estudante de Informática do Ensino Médio, em especialização de programação/desenvolvimento web e técnico de helpdesk numa franquia de farmácias.
-3. Descrever competências sem exagerar o nível declarado: front-end intermédio; back-end inicial; integração de bases de dados em estudo.
-4. Ligar os repositórios GitHub públicos relevantes e mostrar demonstrações públicas confirmadas.
-5. Disponibilizar uma secção de gestão visual para perfil, links sociais e projectos por URL, incluindo pré-visualização em iframe quando o site permite.
-6. Incluir animações subtis, respeitar a preferência de movimento reduzido e manter suporte a ecrãs pequenos.
-7. Identificar claramente a gestão como protótipo: não tem autenticação, sincronização nem publicação. Os rascunhos ficam no `localStorage` do navegador.
-8. Não expor repositórios privados nem inventar URLs de contas sociais.
+1. Portfólio profissional, responsivo, em português europeu, construído em HTML, CSS e JavaScript nativos, com API Node.js/Express.
+2. Usar a identidade correcta: Benjamim Tanislau José Cacuengue; 18 anos; 13.ª classe do Ensino Médio, curso de Informática, no Instituto Politécnico Privado Smart Bits (IPPS); jovem criativo, procura crescer e gosta de participar em actividades.
+3. Preservar a informação do seu nível em desenvolvimento front-end, aprendizagem em back-end e helpdesk, sem inventar ou aumentar competências.
+4. Preservar repositórios públicos e demos previamente verificados; não publicar ligações sociais ainda não confirmadas.
+5. Apresentar o perfil e publicações guardados remotamente em toda recarga e dispositivo, com fallback para conteúdos-base durante indisponibilidade da API.
+6. Manter HTML/CSS/JS acessíveis e responsivos; respeitar `prefers-reduced-motion`.
 
-## Escopo da Etapa 2 — ainda não implementado
+## Gestão, autenticação e publicações
 
-1. Criar uma aplicação Node.js com Express.
-2. Integrar SQLite para guardar perfil, ligações, projectos e metadados.
-3. Implementar autenticação segura da área de gestão; não guardar palavras-passe em texto simples nem as colocar no repositório.
-4. Integrar operações de criar, editar, remover e publicar conteúdos e upload de imagem de perfil.
-5. Validar URLs e evitar incorporação/obtenção de conteúdo de destinos não seguros; a pré-visualização externa pode falhar se o site bloquear iframes.
-6. Ligar o código final a um repositório GitHub do utilizador e publicá-lo num ambiente que suporte Node/Express e armazenamento persistente para SQLite, ou adoptar um serviço SQLite/libSQL persistente se o destino escolhido for Vercel.
-7. Confirmar com o utilizador os URLs exactos de YouTube, Instagram e Facebook antes de os apresentar como ligações funcionais.
+1. A rota `/gestao` contém login e a criação única da primeira conta de administrador protegida por código de configuração; não deve existir registo público aberto.
+2. A palavra-passe é guardada apenas como derivação com salt; usar sessão autenticada, cookie seguro em produção, protecção de origem e limite de tentativas.
+3. Administrador pode editar perfil e publicar/remover entradas com título, descrição, data, URL e texto alternativo.
+4. Imagens podem ser carregadas como JPEG/PNG/WebP até 8 MB para armazenamento de objectos, ou associadas por URL HTTPS público. Os links Drive devem permitir visualização pública e servir a imagem directamente.
+5. Publicações são públicas. Não carregar informação privada ou imagens de terceiros sem autorização.
+6. A interface oferece uma exportação JSON autenticada dos metadados de perfil/publicações, sem credenciais. O utilizador conserva em separado os originais das imagens; o import/restauro automático e a eliminação física de objectos ainda não estão incluídos.
+7. Utilização corrente não deve exigir editar código; aprovisionamento inicial dos serviços, definição de variáveis secretas e criação da primeira conta são pré-requisitos de implantação.
 
-## Critérios de aceitação da Etapa 1
+## Persistência e plataforma
 
-- A rota `/` carrega o portfólio público e as secções de perfil, competências, projectos, percurso e contacto.
-- A rota `/gestao` carrega o painel de demonstração com formulários, preview e indicação visível de que não existe segurança/autenticação nesta etapa.
-- Os filtros por categoria e o menu móvel funcionam em JavaScript nativo.
-- Pelo menos três páginas GitHub Pages públicas foram verificadas por API; uma antiga ligação Vercel devolveu 404 e não é apresentada como demo funcional.
-- O conteúdo do perfil e dos projectos não exige dependências de compilação.
+1. O alvo de produção é a Vercel.
+2. A aplicação Express exportada por `index.js` trata as rotas `/api/*` no Vercel; o build prepara HTML/CSS/JS em `public/` para o CDN e reescreve `/gestao` para o HTML estático.
+3. Conteúdo relacional usa libSQL/Turso remoto compatível com SQLite; não escrever para o filesystem de funções para persistência.
+4. Imagens carregadas ficam no Vercel Blob. URLs externos são apenas referências; a imagem não é copiada para o backup JSON.
+5. Não guardar credenciais, senhas ou dados da base no GitHub; fornecer `.env.example` sem segredos.
+6. Um push ao GitHub só automatiza o deploy se o projecto Vercel estiver ligado ao repositório/branch apropriado; verificar no painel antes de afirmar publicação.
+
+## Critérios de aceitação técnica
+
+- Home e `/gestao` servem-se correctamente após recarga; `/api/health` e `/api/publico` retornam JSON quando a base estiver ligada.
+- Primeira configuração protegida cria um administrador e não permite uma segunda conta; login errado não autentica; sessão válida pode criar e remover publicações.
+- Dados e referências persistem através de novo pedido e recarga, sem usar localStorage como fonte de verdade.
+- Upload rejeita formatos não permitidos, assinaturas incompatíveis e ficheiros acima de 8 MB; a API não permite upload sem autenticação.
+- Backup JSON requer sessão e não contém hash/salt/token.
+- Validar código, diagnóstico, rotas e interacções localmente; testar integração real com base/Blob apenas depois de provisionar credenciais, sem mutações desnecessárias em dados de produção.

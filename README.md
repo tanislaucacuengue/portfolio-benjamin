@@ -1,79 +1,55 @@
-# Portfólio de Benjamin Tanislau José Kakwenge
+# Portfólio de Benjamim Tanislau José Cacuengue
 
-Portfólio profissional em duas etapas. Este repositório contém a **Etapa 1 — front-end**: uma experiência editorial responsiva em HTML, CSS e JavaScript, acompanhada por um painel de gestão demonstrativo.
+Portfólio em HTML, CSS e JavaScript com API Node.js/Express, gestão protegida e registos persistentes em libSQL remoto. A página pública preserva os projectos confirmados e acrescenta um espaço de actualizações.
 
-> **Importante:** a área `/gestao` ainda não tem palavra-passe, autenticação ou base de dados. Os dados de teste são guardados apenas no `localStorage` do navegador e não são publicados nem sincronizados. Não introduzas palavras-passe ou informação sensível nesta versão.
+## O que está incluído
 
-## Conteúdo da Etapa 1
+A biografia identifica Benjamim, 18 anos, estudante da 13.ª classe de Informática no Instituto Politécnico Privado Smart Bits (IPPS), jovem criativo que procura crescer e gosta de participar em actividades. Em `/gestao`, o administrador pode entrar, editar o perfil, carregar ou ligar imagens por URL, escrever descrições, publicar/remover entradas e descarregar um backup JSON.
 
-- Página pública com perfil, percurso, competências, redes e projectos.
-- Cartões com pré-visualização dos sites publicados quando o domínio permite iframe; o botão abre sempre o site original.
-- Filtros por front-end, exercícios e estudos.
-- Protótipo de gestão em `/gestao`: edição local do perfil e das redes, inserção de projectos por URL e pré-visualização iframe.
-- Animações de entrada com respeito por `prefers-reduced-motion`.
-- Repositórios públicos e demos confirmadas do GitHub. Um link Vercel antigo devolve 404 e foi deixado fora da montra de demos funcionais.
+A primeira conta só pode ser criada com um código secreto de configuração. Não há inscrição pública aberta. Palavras-passe são derivadas por `scrypt`; a sessão usa cookie `HttpOnly` e assinatura HMAC. Uploads aceitam JPEG, PNG ou WebP até 8 MB, se o Vercel Blob estiver ligado. URLs directos HTTPS, incluindo Drive partilhado, também são aceites.
 
-## Requisitos
+## Utilização quotidiana
 
-- Node.js 18 ou superior.
-- Nenhuma dependência externa de Node/npm para a Etapa 1.
-- Ligação à Internet para carregar as fontes Google e visitar previews externos. O site continua legível com fontes do sistema se as fontes remotas falharem.
+Depois de configurar os serviços e a conta inicial, abre `/gestao`, entra com e-mail e palavra-passe, preenche os dados da publicação e carrega numa imagem ou indica um URL público. Selecciona «Publicar no portfólio»; a publicação aparece em «Actualizações». O botão de backup exporta perfil e metadados para JSON. Guarda também os originais das imagens no teu Drive: o JSON contém referências, não os bytes dos ficheiros.
 
-## Executar localmente
+Não publiques informação privada nem imagens de terceiros sem autorização. Uma imagem do Drive precisa de acesso «Qualquer pessoa com o link» e de um endereço que entregue a imagem, não apenas a página de visualização. Links externos podem deixar de funcionar se o ficheiro ou as permissões mudarem.
+
+## Serviços iniciais e variáveis secretas
+
+Uma configuração inicial dos serviços é necessária; o uso diário depois disso não requer editar código. No Vercel, liga a base Turso/libSQL e um Vercel Blob público ao projecto e define as variáveis no painel, nunca no GitHub:
+
+| Variável | Uso |
+| --- | --- |
+| `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN` | ligação privada à base remota compatível com SQLite |
+| `BLOB_READ_WRITE_TOKEN` | permissão privada para a API carregar imagens |
+| `SESSION_SECRET` | chave aleatória com pelo menos 32 caracteres para assinar sessões |
+| `ADMIN_SETUP_TOKEN` | chave aleatória com pelo menos 24 caracteres para criar uma única conta de administrador |
+
+`.env.example` contém apenas exemplos não secretos. A API cria as tabelas idempotentemente. A configuração real ainda exige ligação/aprovisionamento dos serviços no Vercel/Turso e inserção protegida das variáveis; o endpoint de saúde identifica a ausência da base.
+
+## Desenvolvimento local
+
+Requer Node.js 20+ e npm.
 
 ```bash
+npm install
+npm run build
 npm start
+npm test
 ```
 
-Depois, abre `http://localhost:3000` para o portfólio e `http://localhost:3000/gestao` para o protótipo de gestão. Também é possível executar directamente:
+Abre `http://localhost:3000` e `http://localhost:3000/gestao`. O build sincroniza os HTML e recursos editáveis para `public/`. Sem configuração remota, a API usa `portfolio.local.db`, ignorada pelo Git. O upload Blob precisa de `BLOB_READ_WRITE_TOKEN`; uma imagem pública HTTPS pode ser usada sem isso.
 
-```bash
-node servidor-estatico.js
-```
+## Deploy e backup
 
-O servidor serve ficheiros estáticos e não implementa API nem funcionalidades de back-end. A pré-visualização do Manus inicia-o automaticamente na porta configurada pela plataforma.
+O Vercel detecta a entrada Express `index.js` e executa as rotas `/api/*`; os recursos da web são preparados em `public/` pelo comando de build e servidos pelo CDN. `/gestao` é reescrito para o ficheiro estático `gestao.html`. Uma função Vercel não deve persistir uma base SQLite no seu próprio filesystem: os dados de produção ficam na base remota e os objectos no serviço de armazenamento. O domínio de produção só será actualizado por push se o projecto Vercel estiver ligado ao repositório e à branch `main`; essa ligação deve ser confirmada no Dashboard Vercel.
 
-## Como experimentar a área de gestão
+O backup autenticado inclui perfil e metadados de publicações, não palavras-passe, tokens ou bytes das imagens. Exporta-o após alterações importantes e guarda-o junto dos originais no Drive. Restauro/importação automática não está implementado; pode ser feito republicando manualmente a partir do backup e dos originais.
 
-1. Abre `/gestao`.
-2. Actualiza os campos de perfil ou dos perfis sociais e guarda o rascunho local.
-3. Na secção de projectos, cola um URL HTTPS público e escolhe “Pré-visualizar”.
-4. Se o domínio permitir incorporação, o site aparece no quadro. Se não permitir, continua disponível a ligação para abrir o site original.
-5. Adiciona o projecto. O rascunho aparecerá neste navegador e poderá ser mostrado na página pública se ambas as páginas partilharem a mesma origem.
-6. Estes rascunhos não são dados de produção; usa “Limpar dados do site” nas definições do navegador para os remover.
+## Estrutura
 
-## Como actualizar o conteúdo inicial
-
-- Perfil, projectos e nomes de redes: `assets/js/dados.js`.
-- Cartões, filtros, animações e navegação pública: `assets/js/app.js`.
-- Interacções do painel local: `assets/js/gestao.js`.
-- Apresentação, cores, acessibilidade e animações CSS: `assets/css/estilos.css`.
-- Estrutura e conteúdo semântico: `index.html` e `gestao.html`.
-- Para adicionar uma rota pública, actualizar `manus-routes.json` e `servidor-estatico.js` se a rota não for um ficheiro HTML directo.
-
-Não acrescentes dados privados a `dados.js`, ao HTML ou aos ficheiros que serão publicados.
-
-## Recriar do zero
-
-1. Instala Node.js 18+ e cria uma pasta de projecto.
-2. Cria `package.json` com os scripts `start` e `dev` apontados para `node servidor-estatico.js`.
-3. Cria `servidor-estatico.js` com o servidor estático Node.js, mapeamento de MIME, validação de caminhos e porta `process.env.PORT || 3000`.
-4. Cria `index.html` e `gestao.html` com conteúdo semântico e acessível.
-5. Cria `assets/css/estilos.css` para a identidade visual, layout responsivo e animações com alternativa para movimento reduzido.
-6. Cria `assets/js/dados.js`, `assets/js/app.js` e `assets/js/gestao.js` para conteúdo inicial, renderização e simulações locais.
-7. Adiciona `favicon.svg` e `manus-routes.json`.
-8. Executa `npm start` e verifica as rotas `/`, `/gestao` e `/manus-routes.json`.
-9. Testa em ecrã pequeno e grande; confirma os links externos e os filtros de projectos.
-10. Só depois de implementar a Etapa 2, configurar Express, SQLite, autenticação, GitHub e publicação de acordo com a estratégia de alojamento persistente.
+`api/index.js` contém API, autenticação, libSQL e upload; `index.js` é a entrada Express reconhecida pelo Vercel; `assets/js/app.js` liga o portfólio público à API; `assets/js/gestao.js` controla o painel; `assets/js/dados.js` contém conteúdo base; `preparar-publico.js` sincroniza os fontes para `public/`; `servidor-estatico.js` inicia Express local; `vercel.json` define build e URL amigável; `architecture.md` e `requirements.md` registam as decisões e critérios.
 
 ## Manutenção
 
-- Verifica regularmente se os URLs de demos e repositórios continuam públicos; a possibilidade de iframe depende do site de destino e pode mudar.
-- Mantém o conteúdo profissional em português, actualiza o nível das competências com honestidade e substitui URLs sociais pendentes apenas quando forem confirmados.
-- Preserva `rel="noopener noreferrer"` em ligações externas com `target="_blank"`.
-- Mantém os avisos de protótipo até a autenticação e persistência da Etapa 2 serem concluídas.
-- Testa teclado, contraste, `prefers-reduced-motion`, menu móvel e links após cada mudança visual.
-
-## Etapa 2 planeada
-
-Implementar Node.js + Express + SQLite, autenticação segura, CRUD de perfil e projectos, upload de imagem e ligação persistente ao GitHub. A publicação final deve suportar armazenamento persistente: um ficheiro SQLite local não é persistente num ambiente Vercel serverless comum. As opções são um host Node com volume persistente ou uma base SQLite/libSQL remota compatível. A versão actual ainda não foi ligada ao GitHub do utilizador nem publicada em produção.
+Corre `npm test` antes de mudanças e não publiques segredos. Mantenha as alterações ao esquema aditivas e faça backup antes de uma migração destrutiva. Rodar `SESSION_SECRET` termina sessões existentes, mas não altera senhas. Remover uma publicação não apaga o objecto do Blob. Confirma periodicamente as quotas do serviço e os URLs de imagens externas. Para recriar, clona o repositório, instala dependências com `npm install`, configura as variáveis no ambiente adequado, corre testes e inicia com `npm start`.

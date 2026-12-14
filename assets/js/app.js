@@ -132,6 +132,50 @@
     });
   }
 
+  function desenharPublicacoes(publicacoes) {
+    const grelha = document.getElementById("grelha-publicacoes");
+    if (!grelha) return;
+    if (!Array.isArray(publicacoes) || publicacoes.length === 0) {
+      grelha.innerHTML = '<p class="estado-publicacoes">Ainda não há publicações. As novas imagens e histórias aparecerão aqui.</p>';
+      return;
+    }
+    grelha.innerHTML = publicacoes.map(function (publicacao) {
+      const endereco = urlSegura(publicacao.imagem);
+      if (!endereco) return "";
+      let data = "";
+      try { data = new Date(publicacao.criadoEm).toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" }); } catch (erro) { data = ""; }
+      return '<article class="cartao-publicacao"><img class="cartao-publicacao-imagem" src="' + textoSeguro(endereco) + '" alt="' + textoSeguro(publicacao.textoAlternativo || publicacao.titulo) + '" loading="lazy"><div class="cartao-publicacao-corpo"><time class="cartao-publicacao-data">' + textoSeguro(data) + '</time><h3>' + textoSeguro(publicacao.titulo) + '</h3><p>' + textoSeguro(publicacao.descricao) + '</p></div></article>';
+    }).join("");
+    if (!grelha.innerHTML.trim()) grelha.innerHTML = '<p class="estado-publicacoes">As imagens publicadas serão apresentadas aqui.</p>';
+  }
+
+  function carregarConteudoPersistente() {
+    fetch("/api/publico", { headers: { "Accept": "application/json" }, cache: "no-store" })
+      .then(function (resposta) {
+        if (!resposta.ok) throw new Error("Conteúdo remoto indisponível");
+        return resposta.json();
+      })
+      .then(function (conteudo) {
+        const perfil = conteudo.perfil || {};
+        const nomeCompleto = document.getElementById("nome-completo");
+        const nomeDestaque = document.getElementById("nome-destaque");
+        const descricaoInicial = document.getElementById("descricao-inicial");
+        const descricaoSobre = document.getElementById("descricao-perfil-sobre");
+        if (perfil.nome) {
+          if (nomeCompleto) nomeCompleto.textContent = perfil.nome;
+          if (nomeDestaque) nomeDestaque.textContent = perfil.nome.trim().split(/\s+/)[0] + ".";
+        }
+        if (perfil.descricao) {
+          if (descricaoInicial) descricaoInicial.textContent = perfil.descricao;
+          if (descricaoSobre) descricaoSobre.textContent = perfil.descricao;
+        }
+        desenharPublicacoes(conteudo.publicacoes);
+      })
+      .catch(function () {
+        // O site continua a funcionar com os dados-base se a API remota estiver indisponível.
+      });
+  }
+
   filtros.forEach(function (botao) {
     botao.addEventListener("click", function () {
       filtros.forEach(function (filtro) {
@@ -145,6 +189,7 @@
 
   actualizarPerfil();
   desenharProjectos("todos");
+  carregarConteudoPersistente();
   iniciarNavegacaoMovel();
   observarElementos();
   window.addEventListener("storage", function (evento) {

@@ -1,12 +1,12 @@
 window.dadosPortfolio = {
   perfil: {
-    nome: "Benjamin Tanislau José Kakwenge",
+    nome: "Benjamim Tanislau José Cacuengue",
     titulo: "Estudante de Informática · Programador em formação",
-    descricao: "Estudante de Informática do Ensino Médio, com foco em programação e desenvolvimento web. Técnico de helpdesk numa franquia de farmácias.",
+    descricao: "Tenho 18 anos e frequento a 13.ª classe de Informática no Instituto Politécnico Privado Smart Bits (IPPS). Sou jovem criativo, procuro crescer e gosto de participar em actividades.",
     github: "https://github.com/tanislaucacuengue",
     instagramNome: "Tanislau Sej",
     youtubeNome: "Canal do YouTube",
-    facebookNome: "Benjamin Tanislau José Kakwenge"
+    facebookNome: "Benjamim Tanislau José Cacuengue"
   },
   projectos: [
     {
@@ -80,6 +80,6 @@ window.dadosPortfolio = {
     { nome: "GitHub", identificador: "@tanislaucacuengue", url: "https://github.com/tanislaucacuengue", icone: "GH" },
     { nome: "Instagram", identificador: "Tanislau Sej · ligação por confirmar", url: "", icone: "IG" },
     { nome: "YouTube", identificador: "URL do canal por confirmar", url: "", icone: "YT" },
-    { nome: "Facebook", identificador: "Benjamin Tanislau José Kakwenge · ligação por confirmar", url: "", icone: "FB" }
+    { nome: "Facebook", identificador: "Benjamim Tanislau José Cacuengue · ligação por confirmar", url: "", icone: "FB" }
   ]
 };
