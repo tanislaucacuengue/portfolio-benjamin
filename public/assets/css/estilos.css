@@ -176,7 +176,7 @@ h1, h2, h3, p { margin-top: 0; }
 .selo-site-vivo i { width: 5px; height: 5px; background: var(--cor-verde); border-radius: 50%; }
 .cartao-numero { position: absolute; z-index: 3; top: 9px; right: 10px; padding: 4px 7px; background: rgba(252, 251, 247, .85); color: #66685f; font-family: var(--fonte-mono); font-size: 8px; }
 .cartao-conteudo { padding: 19px 15px 15px; }.cartao-meta { display: flex; justify-content: space-between; gap: 10px; color: #797b71; font-family: var(--fonte-mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
-.estado-publicado { color: #668a38; }.estado-codigo { color: #7c7e73; }
+.estado-publicado { color: #668a38; }.estado-codigo { color: #7c7e73; }.estado-em-curso { color: #9e7a31; }
 .cartao-conteudo h3 { margin: 11px 0 8px; font-size: 17px; line-height: 1.3; letter-spacing: -.045em; }.cartao-conteudo p { min-height: 58px; margin: 0; color: #77796f; font-size: 10px; line-height: 1.7; }
 .cartao-rodape { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 15px; border-top: 1px solid #e9e8e0; }
 .cartao-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }.cartao-etiquetas span { color: #6f7168; font-family: var(--fonte-mono); font-size: 8px; }

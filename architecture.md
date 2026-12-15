@@ -52,7 +52,7 @@
 
 ## Evolução visual e conteúdo
 
-A página pública preserva a selecção de projectos GitHub já confirmados e acrescenta a secção Actualizações, abastecida por `/api/publico`. A interface de gestão separa login e primeiro registo, apresenta erros legíveis, permite editar perfil, pré-visualizar imagem, publicar/despublicar conteúdo e descarregar uma cópia de dados.
+A página pública apresenta os projectos e demonstrações definidos em `assets/js/dados.js`, incluindo seis aplicações web indicadas pelo autor; as pré-visualizações usam iframes quando o site externo permite. Estados como «em curso» e «protótipo» ficam identificados nos cartões. A secção Actualizações continua abastecida por `/api/publico`. A interface de gestão separa login e primeiro registo, apresenta erros legíveis, permite editar perfil, pré-visualizar imagem, publicar/despublicar conteúdo e descarregar uma cópia de dados.
 
 ## Deploy e limitações conhecidas
 

@@ -50,14 +50,17 @@
     const urlDemo = urlSegura(projecto.urlDemo);
     const urlRepositorio = urlSegura(projecto.urlRepositorio);
     const urlDestino = urlDemo || urlRepositorio;
+    const rotuloCategoria = projecto.rotuloCategoria || (projecto.categoria || "projecto").replace("-", " ");
+    const rotuloEstado = projecto.estado || (urlDemo ? "DEMO" : "CÓDIGO");
+    const classeEstado = projecto.estado ? "estado-em-curso" : (urlDemo ? "estado-publicado" : "estado-codigo");
     const etiquetas = (projecto.etiquetas || []).map(function (etiqueta) {
       return '<span>' + textoSeguro(etiqueta) + '</span>';
     }).join("");
     const ligaRepositorio = urlRepositorio ? '<a class="ligacao-repositorio" href="' + textoSeguro(urlRepositorio) + '" target="_blank" rel="noopener noreferrer" aria-label="Ver o código de ' + textoSeguro(projecto.titulo) + '">Código <span aria-hidden="true">↗</span></a>' : "";
     return '<article class="cartao-projecto" data-categoria="' + textoSeguro(projecto.categoria || "outros") + '" data-revelar style="--atraso-cartao:' + Math.min(indice * 70, 350) + 'ms">' +
       '<a class="cartao-projecto-ligacao" href="' + textoSeguro(urlDestino) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir ' + textoSeguro(projecto.titulo) + (urlDemo ? "" : " no GitHub") + '">' +
-      '<div class="cartao-capa">' + criarCapa(projecto) + '<span class="cartao-numero">0' + (indice + 1) + '</span></div>' +
-      '<div class="cartao-conteudo"><div class="cartao-meta"><span>' + textoSeguro((projecto.categoria || "projecto").replace("-", " ")) + '</span>' + (urlDemo ? '<span class="estado-publicado">DEMO</span>' : '<span class="estado-codigo">CÓDIGO</span>') + '</div>' +
+      '<div class="cartao-capa">' + criarCapa(projecto) + '<span class="cartao-numero">' + String(indice + 1).padStart(2, "0") + '</span></div>' +
+      '<div class="cartao-conteudo"><div class="cartao-meta"><span>' + textoSeguro(rotuloCategoria) + '</span><span class="' + classeEstado + '">' + textoSeguro(rotuloEstado) + '</span></div>' +
       '<h3>' + textoSeguro(projecto.titulo) + '</h3><p>' + textoSeguro(projecto.descricao) + '</p></div></a>' +
       '<div class="cartao-rodape"><div class="cartao-etiquetas">' + etiquetas + '</div>' + ligaRepositorio + '</div></article>';
   }

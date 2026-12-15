@@ -5,7 +5,7 @@
 1. Portfólio profissional, responsivo, em português europeu, construído em HTML, CSS e JavaScript nativos, com API Node.js/Express.
 2. Usar a identidade correcta: Benjamim Tanislau José Cacuengue; 18 anos; 13.ª classe do Ensino Médio, curso de Informática, no Instituto Politécnico Privado Smart Bits (IPPS); jovem criativo, procura crescer e gosta de participar em actividades.
 3. Preservar a informação do seu nível em desenvolvimento front-end, aprendizagem em back-end e helpdesk, sem inventar ou aumentar competências.
-4. Preservar repositórios públicos e demos previamente verificados; não publicar ligações sociais ainda não confirmadas.
+4. Preservar repositórios públicos e demos previamente verificados; incluir as seis aplicações pessoais fornecidas (Nov11 Sports, DevHub, GameHub, ClimaHub, NASA Space Legacy e Multicaixa Perto), com descrições fiéis e estado de protótipo/em desenvolvimento quando aplicável; não publicar ligações sociais ainda não confirmadas.
 5. Apresentar o perfil e publicações guardados remotamente em toda recarga e dispositivo, com fallback para conteúdos-base durante indisponibilidade da API.
 6. Manter HTML/CSS/JS acessíveis e responsivos; respeitar `prefers-reduced-motion`.
 
