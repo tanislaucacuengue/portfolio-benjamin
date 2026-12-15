@@ -52,7 +52,9 @@
 
 ## Evolução visual e conteúdo
 
-A página pública apresenta os projectos e demonstrações definidos em `assets/js/dados.js`, incluindo seis aplicações web indicadas pelo autor; as pré-visualizações usam iframes quando o site externo permite. Estados como «em curso» e «protótipo» ficam identificados nos cartões. A secção Actualizações continua abastecida por `/api/publico`. A interface de gestão separa login e primeiro registo, apresenta erros legíveis, permite editar perfil, pré-visualizar imagem, publicar/despublicar conteúdo e descarregar uma cópia de dados.
+A página pública apresenta os projectos e demonstrações definidos em `assets/js/dados.js`, incluindo seis aplicações web indicadas pelo autor; estados como «em curso» e «protótipo» ficam identificados nos cartões. As grelhas usam colunas com mínimo zero onde o conteúdo pode encolher; em ecrãs até 1200 px, a órbita decorativa é recortada dentro do visual do hero; em mobile, os filtros quebram linha. Assim, a decoração e controlos não aumentam a largura de rolagem do documento. A secção Actualizações continua abastecida por `/api/publico`. A interface de gestão separa login e primeiro registo, apresenta erros legíveis, permite editar perfil, pré-visualizar imagem, publicar/despublicar conteúdo e descarregar uma cópia de dados.
+
+Os iframes externos recebem o URL em `data-src` e só recebem `src` quando um `IntersectionObserver` detecta que o cartão está próximo do viewport. A capa ilustrada permanece visível antes disso; a ligação do cartão continua a abrir o site original. `loading="lazy"` continua activo como optimização adicional do browser.
 
 ## Deploy e limitações conhecidas
 

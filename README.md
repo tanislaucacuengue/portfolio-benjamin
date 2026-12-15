@@ -40,6 +40,10 @@ npm test
 
 Abre `http://localhost:3000` e `http://localhost:3000/gestao`. O build sincroniza os HTML e recursos editáveis para `public/`. Sem configuração remota, a API usa `portfolio.local.db`, ignorada pelo Git. O upload Blob precisa de `BLOB_READ_WRITE_TOKEN`; uma imagem pública HTTPS pode ser usada sem isso.
 
+## Responsividade e demonstrações
+
+A página foi verificada em larguras de 320 px a 1920 px; no telemóvel, os filtros passam para várias linhas e elementos decorativos não devem criar rolagem horizontal. Os iframes dos projectos só começam a abrir quando os cartões se aproximam do ecrã. A capa ilustrada mantém-se enquanto não carregam; ao tocar no cartão, abre-se a demonstração original num separador.
+
 ## Deploy e backup
 
 O Vercel detecta a entrada Express `index.js` e executa as rotas `/api/*`; os recursos da web são preparados em `public/` pelo comando de build e servidos pelo CDN. `/gestao` é reescrito para o ficheiro estático `gestao.html`. Uma função Vercel não deve persistir uma base SQLite no seu próprio filesystem: os dados de produção ficam na base remota e os objectos no serviço de armazenamento. O domínio de produção só será actualizado por push se o projecto Vercel estiver ligado ao repositório e à branch `main`; essa ligação deve ser confirmada no Dashboard Vercel.
@@ -52,4 +56,4 @@ O backup autenticado inclui perfil e metadados de publicações, não palavras-p
 
 ## Manutenção
 
-Corre `npm test` antes de mudanças e não publiques segredos. Mantenha as alterações ao esquema aditivas e faça backup antes de uma migração destrutiva. Rodar `SESSION_SECRET` termina sessões existentes, mas não altera senhas. Remover uma publicação não apaga o objecto do Blob. Confirma periodicamente as quotas do serviço e os URLs de imagens externas. Para recriar, clona o repositório, instala dependências com `npm install`, configura as variáveis no ambiente adequado, corre testes e inicia com `npm start`.
+Corre `npm run build`, `npm test` e `git diff --check` antes de mudanças; volta a verificar `/` e `/gestao` em mobile e desktop. Não publiques segredos. Mantenha as alterações ao esquema aditivas e faça backup antes de uma migração destrutiva. Rodar `SESSION_SECRET` termina sessões existentes, mas não altera senhas. Remover uma publicação não apaga o objecto do Blob. Confirma periodicamente as quotas do serviço e os URLs de imagens externas. Para recriar, clona o repositório, instala dependências com `npm install`, configura as variáveis no ambiente adequado, corre `npm run build`, os testes e inicia com `npm start`.

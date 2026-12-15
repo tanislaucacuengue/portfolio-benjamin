@@ -8,6 +8,8 @@
 4. Preservar repositórios públicos e demos previamente verificados; incluir as seis aplicações pessoais fornecidas (Nov11 Sports, DevHub, GameHub, ClimaHub, NASA Space Legacy e Multicaixa Perto), com descrições fiéis e estado de protótipo/em desenvolvimento quando aplicável; não publicar ligações sociais ainda não confirmadas.
 5. Apresentar o perfil e publicações guardados remotamente em toda recarga e dispositivo, com fallback para conteúdos-base durante indisponibilidade da API.
 6. Manter HTML/CSS/JS acessíveis e responsivos; respeitar `prefers-reduced-motion`.
+7. Em ecrãs móveis, permitir rolagem vertical da página sem overflow horizontal; os filtros devem quebrar linha e elementos decorativos não podem alargar o documento.
+8. Carregar pré-visualizações externas de projectos apenas quando os cartões se aproximarem do viewport, mantendo a ilustração de capa e o acesso ao site original.
 
 ## Gestão, autenticação e publicações
 
@@ -31,6 +33,8 @@
 ## Critérios de aceitação técnica
 
 - Home e `/gestao` servem-se correctamente após recarga; `/api/health` e `/api/publico` retornam JSON quando a base estiver ligada.
+- A largura de rolagem do documento não excede o viewport em larguras de 320 px a 1920 px, incluindo a rota `/gestao`.
+- A página pública não inicia navegações de iframes de demonstração antes de os cartões se aproximarem do viewport.
 - Primeira configuração protegida cria um administrador e não permite uma segunda conta; login errado não autentica; sessão válida pode criar e remover publicações.
 - Dados e referências persistem através de novo pedido e recarga, sem usar localStorage como fonte de verdade.
 - Upload rejeita formatos não permitidos, assinaturas incompatíveis e ficheiros acima de 8 MB; a API não permite upload sem autenticação.

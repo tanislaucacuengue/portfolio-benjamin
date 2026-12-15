@@ -318,3 +318,23 @@ h1, h2, h3, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .cartao-publicacao { animation: none; }
 }
+
+
+/* Correcções da auditoria: grelhas fluidas, decoração contida e pré-visualizações sob procura */
+.secao-inicial { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+@media (max-width: 1050px) {
+  .cartao-terminal { width: min(390px, 100%); }
+}
+@media (max-width: 760px) {
+  .secao-inicial { grid-template-columns: 1fr; }
+  .cartao-terminal { width: min(430px, 90%); }
+  .inicial-visual { overflow: hidden; }
+  .projectos-filtros { width: 100%; min-width: 0; flex-wrap: wrap; overflow-x: visible; }
+}
+@media (max-width: 420px) {
+  .cartao-terminal { width: 95%; }
+}
+@media (max-width: 1200px) {
+  .inicial-visual { overflow: hidden; }
+}
+.quadro-site iframe[data-src] { visibility: hidden; }

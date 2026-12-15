@@ -5,6 +5,7 @@
   const dadosBase = window.dadosPortfolio;
   const grelhaProjectos = document.getElementById("grelha-projectos");
   const filtros = document.querySelectorAll(".filtro-projecto");
+  let observadorPrevisualizacoes = null;
 
   function lerRascunho() {
     try {
@@ -43,7 +44,7 @@
     const classeCapa = textoSeguro(projecto.estiloCapa || "capa-personalizada");
     const base = '<div class="ilustracao-capa ' + classeCapa + '" aria-hidden="true"><div class="capa-barra"><i></i><i></i><i></i><span>pré-visualização</span></div><div class="capa-linhas"><b></b><b></b><b></b><b></b><b></b></div><div class="capa-selo">' + textoSeguro((projecto.etiquetas || ["WEB"])[0]) + '</div></div>';
     if (!endereco) return base;
-    return '<div class="quadro-site">' + base + '<iframe src="' + textoSeguro(endereco) + '" title="Pré-visualização de ' + textoSeguro(projecto.titulo) + '" loading="lazy" sandbox="allow-forms allow-scripts allow-popups" referrerpolicy="no-referrer" tabindex="-1"></iframe><span class="selo-site-vivo"><i></i> SITE PUBLICADO</span></div>';
+    return '<div class="quadro-site">' + base + '<iframe data-src="' + textoSeguro(endereco) + '" title="Pré-visualização de ' + textoSeguro(projecto.titulo) + '" loading="lazy" sandbox="allow-forms allow-scripts allow-popups" referrerpolicy="no-referrer" tabindex="-1"></iframe><span class="selo-site-vivo"><i></i> SITE PUBLICADO</span></div>';
   }
 
   function criarCartao(projecto, indice) {
@@ -75,6 +76,23 @@
     const contador = document.getElementById("contador-todos");
     if (contador) contador.textContent = String(projectos.length).padStart(2, "0");
     observarElementos();
+    observarPrevisualizacoes();
+  }
+
+  function observarPrevisualizacoes() {
+    if (observadorPrevisualizacoes) observadorPrevisualizacoes.disconnect();
+    const quadros = document.querySelectorAll(".quadro-site iframe[data-src]");
+    if (!quadros.length || !("IntersectionObserver" in window)) return;
+    observadorPrevisualizacoes = new IntersectionObserver(function (entradas, instancia) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        const quadro = entrada.target;
+        quadro.src = quadro.dataset.src;
+        quadro.removeAttribute("data-src");
+        instancia.unobserve(quadro);
+      });
+    }, { rootMargin: "240px 0px 240px 0px" });
+    quadros.forEach(function (quadro) { observadorPrevisualizacoes.observe(quadro); });
   }
 
   function actualizarPerfil() {
