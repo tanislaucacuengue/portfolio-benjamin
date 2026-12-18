@@ -3,6 +3,9 @@
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index.js?__rota=/api/:path*" },
     { "source": "/gestao", "destination": "/gestao.html" },
-    { "source": "/gestao/", "destination": "/gestao.html" }
+    { "source": "/gestao/", "destination": "/gestao.html" },
+    { "source": "/gestao/conta", "destination": "/gestao.html" },
+    { "source": "/gestao/conta/", "destination": "/gestao.html" },
+    { "source": "/gestao/conta/:pagina", "destination": "/gestao.html" }
   ]
 }
