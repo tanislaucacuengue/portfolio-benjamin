@@ -11,6 +11,7 @@
   var areaConta = elemento("area-conta");
   var mensagemGlobal = elemento("mensagem-global");
   var dadosConteudo = null;
+  var chaveEmailAdministrador = "portfolio-benjamim.email-administrador";
 
   function pedirAPI(rota, opcoes) {
     var configuracao = Object.assign({ credentials: "same-origin", cache: "no-store", headers: { "Accept": "application/json" } }, opcoes || {});
@@ -73,6 +74,23 @@
     elemento("abas-autenticacao").hidden = !permitirConfiguracao;
     elemento("etiqueta-autenticacao").textContent = permitirConfiguracao ? "PRIMEIRO ACESSO" : "SESSÃO PRIVADA";
     mudarFormularioAuth(permitirConfiguracao ? "configurar" : "entrar");
+    if (!permitirConfiguracao) prepararLoginMemorizado();
+  }
+
+  function prepararLoginMemorizado() {
+    var email = "";
+    try { email = window.localStorage.getItem(chaveEmailAdministrador) || ""; } catch (erro) { email = ""; }
+    var campo = elemento("email-entrar");
+    var nota = elemento("email-lembrado");
+    var botao = elemento("botao-entrar");
+    if (!campo || !nota || !botao || !email) return;
+    campo.value = email;
+    nota.hidden = false;
+    botao.innerHTML = "Iniciar sessão novamente <span aria-hidden=\"true\">↗</span>";
+  }
+
+  function memorizarEmail(email) {
+    try { window.localStorage.setItem(chaveEmailAdministrador, email.trim().toLowerCase()); } catch (erro) { /* armazenamento local opcional */ }
   }
 
   function mostrarConta(administrador) {
@@ -190,6 +208,7 @@
     botao.disabled = true;
     mensagem("mensagem-entrar", "A validar a tua sessão…", false);
     pedirAPI("/api/auth/entrar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: elemento("email-entrar").value, senha: elemento("senha-entrar").value }) }).then(function (conta) {
+      memorizarEmail(conta.administrador.email);
       var destino = new URLSearchParams(window.location.search).get("redirect");
       window.location.replace(destino && destino.indexOf("/gestao/conta") === 0 ? destino : "/gestao/conta");
     }).catch(function (erro) { mensagem("mensagem-entrar", erro.message, true); }).finally(function () { botao.disabled = false; });
@@ -200,10 +219,14 @@
     var botao = formularioConfigurar.querySelector("button[type=submit]");
     botao.disabled = true;
     mensagem("mensagem-configurar", "A criar a conta protegida…", false);
-    pedirAPI("/api/auth/configurar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tokenConfiguracao: elemento("token-configuracao").value, nome: elemento("nome-administrador").value, email: elemento("email-configurar").value, senha: elemento("senha-configurar").value }) }).then(function () { window.location.replace("/gestao/conta"); }).catch(function (erro) { mensagem("mensagem-configurar", erro.message, true); }).finally(function () { botao.disabled = false; });
+    pedirAPI("/api/auth/configurar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tokenConfiguracao: elemento("token-configuracao").value, nome: elemento("nome-administrador").value, email: elemento("email-configurar").value, senha: elemento("senha-configurar").value }) }).then(function () { memorizarEmail(elemento("email-configurar").value); window.location.replace("/gestao/conta"); }).catch(function (erro) { mensagem("mensagem-configurar", erro.message, true); }).finally(function () { botao.disabled = false; });
   });
 
-  function terminarSessao() { pedirAPI("/api/auth/sair", { method: "POST" }).finally(function () { window.location.replace("/gestao"); }); }
+  function terminarSessao() {
+    var email = elemento("email-conta-activa").textContent || elemento("email-administrador-activo").textContent;
+    if (email) memorizarEmail(email);
+    pedirAPI("/api/auth/sair", { method: "POST" }).finally(function () { window.location.replace("/gestao"); });
+  }
   elemento("botao-sair-conta").addEventListener("click", terminarSessao);
   elemento("botao-sair").addEventListener("click", terminarSessao);
 

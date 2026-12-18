@@ -32,9 +32,9 @@
         <div class="auth-abas" id="abas-autenticacao" hidden><button class="auth-aba activo" id="aba-entrar" type="button" aria-pressed="true" aria-controls="formulario-entrar">Entrar</button><button class="auth-aba" id="aba-configurar" type="button" aria-pressed="false" aria-controls="formulario-configurar">Criar a primeira conta</button></div>
         <div class="auth-vistas" id="vistas-autenticacao">
           <form id="formulario-entrar" class="formulario-gestao formulario-autenticacao" data-auth-form="login" hidden>
-            <div class="campo campo-largo"><label for="email-entrar">E-mail</label><input id="email-entrar" name="email" type="email" autocomplete="username" required maxlength="254"></div>
+            <div class="campo campo-largo"><label for="email-entrar">E-mail</label><input id="email-entrar" name="email" type="email" autocomplete="username" required maxlength="254"><small id="email-lembrado" hidden>Este e-mail fica apenas preenchido neste dispositivo. Introduz a tua palavra-passe para iniciar sessão.</small></div>
             <div class="campo campo-largo"><label for="senha-entrar">Palavra-passe</label><input id="senha-entrar" name="senha" type="password" autocomplete="current-password" required maxlength="200"></div>
-            <div class="formulario-accoes campo-largo"><button class="botao botao-escuro" type="submit">Entrar na gestão <span aria-hidden="true">↗</span></button><span class="mensagem-formulario" id="mensagem-entrar" role="status"></span></div>
+            <div class="formulario-accoes campo-largo"><button class="botao botao-escuro" id="botao-entrar" type="submit">Entrar na gestão <span aria-hidden="true">↗</span></button><span class="mensagem-formulario" id="mensagem-entrar" role="status"></span></div>
           </form>
           <form id="formulario-configurar" class="formulario-gestao formulario-autenticacao" data-auth-form="configurar" hidden>
             <p class="painel-texto campo-largo">Esta primeira criação fica fechada por um código único de configuração. Depois de criares a tua conta, o registo público é desactivado.</p>
