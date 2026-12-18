@@ -76,6 +76,10 @@
   }
 
   function mostrarConta(administrador) {
+    if (!paginaConta) {
+      window.location.replace("/gestao/conta");
+      return;
+    }
     painelAutenticacao.hidden = true;
     areaConta.hidden = false;
     elemento("nome-conta-activa").textContent = administrador.nome;
